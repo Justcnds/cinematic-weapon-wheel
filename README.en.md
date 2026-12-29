@@ -36,13 +36,9 @@ Install the matching version on a supported modded server to enable multiplayer 
 | 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11 | Yes | — | Yes |
 | 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 | Yes | — | Yes |
 
-18 exact Minecraft versions and 36 loader-specific build targets. These are exact targets, not every intermediate patch. See [versions/](versions/) for the corresponding loader and Java versions.
-
 ## Source build
 
 The project uses one Stonecutter source tree. See [BUILDING.md](BUILDING.md) for build dependencies and commands, and [versions/](versions/) for target configurations.
-
-The original production builds passed all 36 artifact checks. Later localization and icon-only updates kept compiled classes unchanged. This public source checkout retains the Fabric template placeholder icon, and its portability edits have not yet been rebuilt across all 36 targets in a clean environment. This repository currently provides source only.
 
 ## License
 
