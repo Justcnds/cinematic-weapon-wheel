@@ -1,0 +1,195 @@
+import groovy.json.JsonOutput
+import java.util.zip.ZipFile
+
+// Logical Stonecutter target #30. Native Stonecutter preprocesses the unified source
+// exactly as for the other targets. The old Gradle/NeoGradle backend only compiles it.
+plugins { id 'java-library' }
+def targetMc = stonecutter.current.version
+def javaVer = Integer.parseInt(property('java_version').toString())
+def nf = property('neoforge_version').toString()
+if (targetMc != '1.20.2' || javaVer != 17 || nf != '20.2.93')
+    throw new GradleException('Wrong target for 1.20.2 legacy backend')
+version = property('mod_version')
+group = property('maven_group')
+def metadataValues = [version: project.version.toString(),
+    minecraft_range: property('legacy_minecraft_range').toString(),
+    neoforge_range: property('legacy_neoforge_range').toString()]
+apply from: rootProject.file('qa-client-mixins.gradle')
+def mixinValues = project.ext.qaClientMixinValues.call(targetMc, javaVer)
+def oldCoc = 'clamp(smoothstep(nearStart, 0.25, dist), 0.0, 1.0)'
+def correctedCoc = '(1.0 - clamp(smoothstep(0.25, nearStart, dist), 0.0, 1.0))'
+def shaderNames = ['assets/cinematicwheel/shaders/post/dof_coc.fsh',
+                   'assets/cinematicwheel/shaders/post/dof_composite.fsh']
+// Match the old port's resource shape: shared common assets plus 1.21.1 old-era
+// shader overlay, not the modern pack format or the 1.20.4 loader metadata.
+sourceSets.main.resources.exclude('fabric.mod.json','META-INF/neoforge.mods.toml','pack.mcmeta')
+def outRes = layout.buildDirectory.dir('legacy-processed-resources')
+def legacyDir = layout.buildDirectory.dir('legacy-neoforge-backend')
+tasks.named('processResources') {
+    destinationDir = outRes.get().asFile
+    inputs.properties(metadataValues + mixinValues)
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    from(rootProject.file('src/main/resources-1.21.1'))
+    from(rootProject.file('src/main/resources-1.20.2-nf'))
+    filesMatching('META-INF/mods.toml') { expand(metadataValues) }
+    filesMatching('cinematicwheel.mixins.json') { expand(mixinValues) }
+    filesMatching('cinematicwheel.client.mixins.json') { expand(mixinValues) }
+    filesMatching(shaderNames) { filter { String line -> line.replace(oldCoc, correctedCoc) } }
+    doLast {
+        shaderNames.each { String name ->
+            def text = new File(destinationDir, name).getText('UTF-8')
+            if (!text.contains(correctedCoc) || text.contains(oldCoc))
+                throw new GradleException('Old GLSL smoothstep adaptation missing: ' + name)
+        }
+        if (new File(destinationDir,'fabric.mod.json').exists() ||
+            new File(destinationDir,'META-INF/neoforge.mods.toml').exists())
+            throw new GradleException('Wrong loader resources in legacy target')
+    }
+}
+def scGenerate = tasks.named('stonecutterGenerate')
+def stageJava = tasks.register('stageLegacyStonecutterJava', Sync) {
+    from(rootProject.file("src/main/java-legacy-terrain"))
+    dependsOn scGenerate
+    from(sourceSets.main.java)
+    into(legacyDir.map { it.dir('src/main/java') })
+    doFirst {
+        // No fallback to the old port or the active 26.4 source. A real non-active
+        // Stonecutter source-set projection is mandatory.
+        def raw = rootProject.file('src/main/java').canonicalFile
+        def dirs = sourceSets.main.java.srcDirs.collect { it.canonicalFile }
+        if (dirs.contains(raw) || dirs.any { it.path.contains('ports' + File.separator) })
+            throw new GradleException('Expected Stonecutter-generated versioned Java, not active/raw or old port source')
+        if (sourceSets.main.java.files.empty)
+            throw new GradleException('Stonecutter generated source set is empty')
+    }
+    doLast {
+        def dest = destinationDir
+        def pinned = [:]
+        def collectFiles = { tree -> tree.visit { x ->
+            if (!x.directory && x.relativePath.pathString.endsWith('.java')) {
+                def k=x.relativePath.pathString; def digest=java.security.MessageDigest.getInstance('SHA-256').digest(x.file.bytes).encodeHex().toString()
+                if (pinned.containsKey(k) && pinned[k] != digest) throw new GradleException('Conflicting selected legacy source: '+k)
+                pinned[k]=digest
+            }
+        } }
+        collectFiles(sourceSets.main.java.asFileTree)
+        collectFiles(fileTree(rootProject.file('src/main/java-legacy-terrain')))
+        def actual=[:]
+        fileTree(dest).visit { x -> if (!x.directory && x.relativePath.pathString.endsWith('.java'))
+            actual[x.relativePath.pathString]=java.security.MessageDigest.getInstance('SHA-256').digest(x.file.bytes).encodeHex().toString()
+        }
+        if (pinned.isEmpty() || pinned!=actual) throw new GradleException('Actual legacy copied source set/hash mismatch')
+        new File(legacyDir.get().asFile,'production-selected-java.json').setText(JsonOutput.toJson(pinned), 'UTF-8')
+        ['CinematicWheelMod.java','client/gui/TunerScreen.java','client/CinematicWheelClient.java'].each {
+            if (!new File(dest, 'io/github/justcnds/cinematicwheel/' + it).isFile())
+                throw new GradleException('Missing shared versioned source: ' + it)
+        }
+        def net = new File(dest,'io/github/justcnds/cinematicwheel/network/WheelNetworkPayloads.java').getText('UTF-8')
+        def active = net.replaceAll('(?s)/\\*.*?\\*/', '').replaceAll('(?m)//[^\\r\\n]*', '')
+        if (!active.contains('import net.neoforged.neoforge.network.simple.SimpleChannel;') ||
+            !active.contains('PlayNetworkDirection.PLAY_TO_SERVER') || !active.contains('ctxSup.getSender()') ||
+            active.contains('RegisterPayloadHandlerEvent') || active.contains('IPayloadRegistrar'))
+            throw new GradleException('Expected actual 20.2.93 legacy SimpleChannel / direct context ABI')
+    }
+}
+def stageRes = tasks.register('stageLegacyStonecutterResources', Sync) {
+    dependsOn tasks.named('processResources')
+    from(outRes)
+    into(legacyDir.map { it.dir('src/main/resources') })
+}
+def stageTools = tasks.register('stageLegacyBackendTools', Copy) {
+    from(rootProject.file('legacy-neoforge-runner'))
+    from(rootProject.file('qa-verify-artifact.gradle'))
+    into(legacyDir)
+    doLast {
+        new File(destinationDir, 'expected-client-mixins.json').setText(
+            JsonOutput.toJson(project.ext.qaExpectedClientMixins), 'UTF-8')
+    }
+    // The authoritative version-specific list is data, not a duplicated registry.
+    inputs.property('expectedClientMixins', JsonOutput.toJson(project.ext.qaExpectedClientMixins))
+}
+def artifactFile = legacyDir.map { it.file("build/libs/cinematicwheel-${project.version}+mc${project.property('minecraft_version')}-neoforge.jar") }
+def legacyBuild = tasks.register('legacyNeoForgeBuild', Exec) {
+    dependsOn stageJava, stageRes, stageTools
+    workingDir legacyDir.get().asFile
+    // Build-only opt-in. Never automatically selects a system JDK, real PCL directory,
+    // user Gradle home, game instance or user world.
+    doFirst {
+        if (System.getenv('CW_QA_LEGACY_BUILD_ALLOWED') != '1')
+            throw new GradleException('Legacy nested build is opt-in; see BUILDING.md')
+        def jdk = System.getenv('CW_QA_LEGACY_JAVA17_HOME')
+        def cache = System.getenv('CW_QA_LEGACY_GRADLE_HOME')
+        def iris = System.getenv('CW_QA_IRIS_JAR')
+        def windows = System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('windows')
+        def javaBin = jdk ? new File(jdk, windows ? 'bin/java.exe' : 'bin/java') : null
+        if (!javaBin?.isFile() || !cache || !new File(cache).isAbsolute() ||
+                !iris || !new File(iris).isAbsolute() || !new File(iris).isFile())
+            throw new GradleException('Explicit isolated legacy Java17/cache and Iris compile-only inputs required')
+        if (!new File(jdk).isAbsolute() || new File(cache).canonicalFile == gradle.gradleUserHomeDir.canonicalFile ||
+                new File(cache).canonicalFile == new File(System.getProperty('user.home'), '.gradle').canonicalFile)
+            throw new GradleException('Legacy cache must be isolated from the parent Gradle and user caches')
+        environment 'JAVA_HOME', jdk
+        environment 'GRADLE_USER_HOME', cache
+        // Use the tested Java-17 Iris compile-only input, regardless of local path.
+        if (java.security.MessageDigest.getInstance('SHA-256').digest(new File(iris).bytes).encodeHex().toString() !=
+                '5b12311dabb23392153e1c0871b694db40d0cae0be2fd20af21fbca90eb9408c')
+            throw new GradleException('Legacy Iris compile-only SHA-256 mismatch; see BUILDING.md')
+        environment 'CW_QA_IRIS_JAR', iris
+        def cachedManifest = System.getenv('CW_QA_LEGACY_CACHE_MANIFEST')
+        if (System.getenv('CW_QA_REQUIRE_CACHED_LEGACY') == '1' &&
+                (!cachedManifest || !new File(cachedManifest).isFile()))
+            throw new GradleException('Verified local NeoForm compiled cache required; do not regenerate')
+        if (cachedManifest) {
+            def m = new File(cachedManifest).canonicalFile
+            if (!m.toPath().startsWith(new File(cache).canonicalFile.toPath()) || !m.isFile())
+                throw new GradleException('Legacy compiled dependency receipt must be inside its isolated legacy Gradle cache')
+            environment 'CW_QA_LEGACY_CACHE_MANIFEST', m.path
+        }
+        // 8.10.2 wrapper is the unchanged old wrapper. Only the SHA-verified
+        // child artifact is eligible for copy. Never launch a client/server here.
+        def args = ['--no-daemon','--max-workers=1','--console=plain',
+            '-Dorg.gradle.java.installations.auto-download=false','-Dorg.gradle.java.installations.auto-detect=false',
+            "-Dorg.gradle.java.installations.paths=${jdk}",
+            '-Dorg.gradle.jvmargs=-Xmx768m -XX:MaxMetaspaceSize=384m -XX:ReservedCodeCacheSize=96m -XX:ActiveProcessorCount=2',
+            "-Pminecraft_version=${targetMc}","-Pneoforge_version=${nf}",
+            "-Pjava_version=${javaVer}","-Pmod_version=${project.version}",
+            "-Pmaven_group=${project.group}","-Plegacy_minecraft_range=${metadataValues.minecraft_range}",
+            "-Plegacy_neoforge_range=${metadataValues.neoforge_range}",'jar','verifyReleaseArtifact']
+        if (System.getenv('CW_LEGACY_ALLOW_ONLINE') != '1') args.add(0, '--offline')
+        if (System.getenv('CW_LEGACY_ALLOW_ONLINE') == '1' && !cachedManifest) args.add(0, '-Pneogradle.subsystems.decompiler.enabled=true')
+        commandLine((windows ? ['cmd.exe','/d','/c','gradlew.bat'] : ['bash','gradlew']) + args)
+        delete artifactFile.get().asFile
+    }
+    outputs.upToDateWhen { false }
+}
+def verify = tasks.register('verifyReleaseArtifact') {
+    dependsOn legacyBuild
+    doLast {
+        def f = artifactFile.get().asFile
+        if (!f.isFile() || f.length() == 0) throw new GradleException('Legacy backend artifact absent')
+        new ZipFile(f).withCloseable { zip ->
+            ['CinematicWheelMod','client/gui/TunerScreen','client/CinematicWheelClient'].each {
+                if (zip.getEntry('io/github/justcnds/cinematicwheel/' + it + '.class') == null)
+                    throw new GradleException('Legacy candidate missing shared class ' + it)
+            }
+            def majors = zip.entries().findAll { it.name.startsWith('io/github/justcnds/') && it.name.endsWith('.class') }
+                .collect { e -> zip.getInputStream(e).withCloseable { i ->
+                    byte[] b = i.readNBytes(8); if (b.length != 8) throw new GradleException('Truncated class')
+                    ((b[6]&255)<<8) | (b[7]&255)
+                } }.toSet()
+            if (majors != ([61] as Set)) throw new GradleException('Expected Java17 classfiles: ' + majors)
+        }
+        // Inner V7 guard checked exact mixin annotation membership, manifest and metadata.
+        println('QA_LEGACY_SOURCE_BACKEND_PASS ' + f.name)
+    }
+}
+tasks.register('stageProductionCandidate', Copy) {
+    dependsOn verify
+    from(artifactFile)
+    into(rootProject.layout.buildDirectory.dir("release"))
+}
+// Parent lifecycle entry stays uniform while the actual Java compilation/artifact
+// belongs exclusively to the checked legacy backend, not a Gradle9 dummy JAR.
+tasks.named('compileJava') { enabled = false; dependsOn legacyBuild }
+tasks.named('jar') { enabled = false; dependsOn verify }
+tasks.named('build') { dependsOn tasks.named('stageProductionCandidate') }

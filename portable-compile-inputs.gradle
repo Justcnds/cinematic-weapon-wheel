@@ -1,0 +1,63 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+// Dependencies stay on the developer's computer, outside version control.
+// Providers are evaluated when a compile classpath is resolved, not merely when
+// Gradle lists projects. Never fall back to a local game instance or an arbitrary
+// different Minecraft version.
+def cwSha256 = { File f ->
+    def md = MessageDigest.getInstance('SHA-256')
+    f.withInputStream { input ->
+        byte[] buf = new byte[131072]
+        for (int n = input.read(buf); n > 0; n = input.read(buf)) md.update(buf, 0, n)
+    }
+    md.digest().encodeHex().toString()
+}
+def cwIrisInputs = [
+    17: ['iris-1.7.2+mc1.20.4.jar', '5b12311dabb23392153e1c0871b694db40d0cae0be2fd20af21fbca90eb9408c'],
+    21: ['iris-fabric-1.9.7+mc1.21.10.jar', '2b207f51cd91f2b4928597e80f90346dec4821772d8df008d0a6b42971add7ea'],
+    25: ['iris-fabric-1.12.4-mc26.4.jar', 'e9110a5cff5a9529d022bf94e36a9fdcb531fea31d7c647147a480ed40eebc45']
+]
+project.ext.cwIrisCompileInput = { int javaVer ->
+    project.providers.provider {
+        def spec = cwIrisInputs[javaVer]
+        if (!spec) throw new GradleException("Unsupported Iris compile classpath for Java " + javaVer)
+        def override = project.findProperty("cwIrisJar" + javaVer)
+        def f = rootProject.file(override ?: ".local-deps/iris/" + spec[0])
+        if (!f.isFile() || cwSha256(f) != spec[1])
+            throw new GradleException("Missing or mismatched Iris compile-only input " + spec[0] + "; see BUILDING.md")
+        f
+    }
+}
+project.ext.cwExactCompileInputs = {
+    project.providers.provider {
+        def node = project.name
+        def mc = project.property("minecraft_version").toString()
+        def loader = node.substring(node.lastIndexOf('-') + 1)
+        def lockFile = rootProject.file("compile-locks/" + node + ".json")
+        if (!lockFile.isFile()) throw new GradleException("Missing checked exact-patch manifest: " + node)
+        def patchLock = new JsonSlurper().parse(lockFile)
+        if (node != mc + "-exact-" + loader || patchLock.actual_minecraft != mc ||
+                patchLock.loader != loader || patchLock.named_and_unobfuscated != true ||
+                patchLock.actual_audio_fetched != 0)
+            throw new GradleException("Exact official patch compile lock target mismatch")
+        if (loader == "neoforge" && patchLock.neoforge_version != project.property("neoforge_version").toString())
+            throw new GradleException("Exact NeoForge version mismatch")
+        if (loader == "fabric" && (patchLock.fabric_loader_version != project.property("loader_version").toString() ||
+                patchLock.fabric_api_version != project.property("fabric_api_version").toString()))
+            throw new GradleException("Exact Fabric dependency version mismatch")
+        def dir = new File(rootProject.file(project.findProperty("cwExactInputsRoot") ?: ".local-deps/exact"), node)
+        if (!patchLock.inputs || patchLock.inputs.collect { it.file }.toSet().size() != patchLock.inputs.size())
+            throw new GradleException("Missing or duplicate exact patch compile input")
+        patchLock.inputs.collect { row ->
+            if (!(row.file ==~ /[A-Za-z0-9._+-]+[.]jar/))
+                throw new GradleException("Invalid exact-patch input filename")
+            def f = new File(dir, row.file)
+            if (!f.isFile() || f.length() != row.bytes)
+                throw new GradleException("QA_PATCH_INPUT_SIZE " + f.name + "; see BUILDING.md")
+            if (cwSha256(f) != row.sha256)
+                throw new GradleException("QA_PATCH_INPUT_SHA " + f.name)
+            f
+        }
+    }
+}

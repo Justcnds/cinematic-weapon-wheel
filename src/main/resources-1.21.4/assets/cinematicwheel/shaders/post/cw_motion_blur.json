@@ -1,0 +1,21 @@
+{
+  "vertex": "minecraft:post/blit",
+  "fragment": "cinematicwheel:post/cw_motion_blur",
+  "samplers": [
+    { "name": "InSampler" },
+    { "name": "MainDepthSampler" }
+  ],
+  "uniforms": [
+    { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1] },
+    { "name": "InSize",  "type": "float", "count": 2, "values": [1.0, 1.0] },
+    { "name": "OutSize", "type": "float", "count": 2, "values": [1.0, 1.0] },
+    { "name": "CamBlurScale", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "MaxCamBlurUv", "type": "float", "count": 1, "values": [0.11] },
+    { "name": "NearPlane", "type": "float", "count": 1, "values": [0.05] },
+    { "name": "FarPlane", "type": "float", "count": 1, "values": [192.0] },
+    { "name": "M00", "type": "float", "count": 1, "values": [1.0] }, { "name": "M01", "type": "float", "count": 1, "values": [0.0] }, { "name": "M03", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "M10", "type": "float", "count": 1, "values": [0.0] }, { "name": "M11", "type": "float", "count": 1, "values": [1.0] }, { "name": "M13", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "M20", "type": "float", "count": 1, "values": [0.0] }, { "name": "M21", "type": "float", "count": 1, "values": [0.0] }, { "name": "M23", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "M30", "type": "float", "count": 1, "values": [0.0] }, { "name": "M31", "type": "float", "count": 1, "values": [0.0] }, { "name": "M33", "type": "float", "count": 1, "values": [1.0] }
+  ]
+}

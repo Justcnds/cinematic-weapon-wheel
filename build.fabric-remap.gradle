@@ -1,0 +1,99 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+version = property('mod_version')
+group = property('maven_group')
+
+def targetMc = stonecutter.current.version
+def javaVer = Integer.parseInt(property('java_version'))
+apply from: rootProject.file("qa-client-mixins.gradle")
+def clientMixinValues = project.ext.qaClientMixinValues.call(targetMc, javaVer)
+if (stonecutter.eval(targetMc, "<=1.21.1")) {
+    sourceSets.main.java.srcDir(rootProject.file("src/main/java-legacy-terrain"))
+}
+
+loom {
+    mods {
+        "cinematicwheel" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+apply from: rootProject.file("portable-compile-inputs.gradle")
+def irisCompileInput = project.ext.cwIrisCompileInput.call(javaVer)
+
+dependencies {
+    minecraft "com.mojang:minecraft:${property('minecraft_version')}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${property('loader_version')}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_api_version')}"
+    compileOnly files(irisCompileInput)
+}
+
+def shaderOverlayDir = null
+if (stonecutter.eval(targetMc, "<=1.21.1")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.1")
+} else if (stonecutter.eval(targetMc, "<=1.21.4")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.4")
+} else if (stonecutter.eval(targetMc, "<=1.21.5")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.5")
+} else if (targetMc == "1.21.10" || targetMc == "1.21.11") {
+    // Exact official .10/.11 use core/screenquad, not post/screenquad.
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.11")
+} else if (stonecutter.eval(targetMc, "<26.1")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.8")
+}
+if (shaderOverlayDir != null) {
+    sourceSets.main.resources.exclude("assets/cinematicwheel/post_effect/**", "assets/cinematicwheel/shaders/**")
+}
+
+def metadataValues = [
+        version: project.version.toString(),
+        minecraft_dependency: "=" + project.property("minecraft_version").toString(),
+        java_dependency: ">=" + javaVer,
+        fabric_loader_dependency: ">=" + project.property("loader_version").toString()
+]
+
+processResources {
+    inputs.properties metadataValues
+    inputs.properties clientMixinValues
+    exclude "META-INF/neoforge.mods.toml", "META-INF/mods.toml", "pack.mcmeta"
+    if (shaderOverlayDir != null) {
+        from(shaderOverlayDir)
+    }
+    filesMatching("fabric.mod.json") {
+        expand metadataValues
+    }
+    filesMatching("*.mixins.json") {
+        expand clientMixinValues
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVer)
+    }
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = javaVer
+    it.options.encoding = "UTF-8"
+}
+
+remapJar {
+    archiveFileName = "cinematicwheel-${project.version}+mc${project.property('minecraft_version')}-fabric.jar"
+}
+
+tasks.register('stageProductionCandidate', Copy) {
+    dependsOn tasks.named('remapJar')
+    from tasks.named('remapJar').flatMap { it.archiveFile }
+    into rootProject.layout.buildDirectory.dir("release")
+}
+apply from: rootProject.file("qa-verify-artifact.gradle")
+project.ext.qaRegisterArtifactCheck.call("remapJar", "fabric", targetMc, javaVer, metadataValues)
+tasks.named('stageProductionCandidate') { dependsOn tasks.named('verifyReleaseArtifact') }
+tasks.named('build') { finalizedBy tasks.named('stageProductionCandidate') }

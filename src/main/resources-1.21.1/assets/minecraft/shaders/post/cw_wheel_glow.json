@@ -1,0 +1,105 @@
+{
+    "targets": [
+        "glow_mask",
+        { "name": "mip1", "width": 960, "height": 540 },
+        { "name": "mip2", "width": 480, "height": 270 },
+        { "name": "mip3", "width": 240, "height": 135 },
+        { "name": "mip4", "width": 120, "height": 68 },
+        { "name": "mip5", "width": 60, "height": 34 },
+        { "name": "up4", "width": 120, "height": 68 },
+        { "name": "up3", "width": 240, "height": 135 },
+        { "name": "up2", "width": 480, "height": 270 },
+        { "name": "up1", "width": 960, "height": 540 },
+        "glow_out"
+    ],
+    "passes": [
+        {
+            "name": "cw_glow_mask",
+            "intarget": "minecraft:main",
+            "outtarget": "glow_mask"
+        },
+        {
+            "name": "cw_glow_downsample",
+            "intarget": "glow_mask",
+            "outtarget": "mip1"
+        },
+        {
+            "name": "cw_glow_downsample",
+            "intarget": "mip1",
+            "outtarget": "mip2"
+        },
+        {
+            "name": "cw_glow_downsample",
+            "intarget": "mip2",
+            "outtarget": "mip3"
+        },
+        {
+            "name": "cw_glow_downsample",
+            "intarget": "mip3",
+            "outtarget": "mip4"
+        },
+        {
+            "name": "cw_glow_downsample",
+            "intarget": "mip4",
+            "outtarget": "mip5"
+        },
+        {
+            "name": "cw_glow_upsample",
+            "intarget": "mip5",
+            "outtarget": "up4",
+            "auxtargets": [
+                { "name": "PrevSampler", "id": "mip4", "bilinear": true }
+            ],
+            "uniforms": [
+                { "name": "Params", "values": [ 1.15, 0.68, 0.55, 0.0 ] }
+            ]
+        },
+        {
+            "name": "cw_glow_upsample",
+            "intarget": "up4",
+            "outtarget": "up3",
+            "auxtargets": [
+                { "name": "PrevSampler", "id": "mip3", "bilinear": true }
+            ],
+            "uniforms": [
+                { "name": "Params", "values": [ 1.15, 0.66, 0.48, 0.0 ] }
+            ]
+        },
+        {
+            "name": "cw_glow_upsample",
+            "intarget": "up3",
+            "outtarget": "up2",
+            "auxtargets": [
+                { "name": "PrevSampler", "id": "mip2", "bilinear": true }
+            ],
+            "uniforms": [
+                { "name": "Params", "values": [ 1.15, 0.64, 0.40, 0.0 ] }
+            ]
+        },
+        {
+            "name": "cw_glow_upsample",
+            "intarget": "up2",
+            "outtarget": "up1",
+            "auxtargets": [
+                { "name": "PrevSampler", "id": "mip1", "bilinear": true }
+            ],
+            "uniforms": [
+                { "name": "Params", "values": [ 1.15, 0.62, 0.30, 0.0 ] }
+            ]
+        },
+        {
+            "name": "cw_glow_composite",
+            "intarget": "minecraft:main",
+            "outtarget": "glow_out",
+            "auxtargets": [
+                { "name": "MaskSampler", "id": "glow_mask" },
+                { "name": "BloomSampler", "id": "up1", "bilinear": true }
+            ]
+        },
+        {
+            "name": "blit",
+            "intarget": "glow_out",
+            "outtarget": "minecraft:main"
+        }
+    ]
+}

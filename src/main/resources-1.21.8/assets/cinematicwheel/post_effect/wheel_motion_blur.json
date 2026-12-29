@@ -1,0 +1,55 @@
+{
+    "targets": {
+        "mb_out": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:post/screenquad",
+            "fragment_shader": "cinematicwheel:post/motion_blur",
+            "inputs": [
+                { "sampler_name": "In", "target": "minecraft:main", "bilinear": true },
+                { "sampler_name": "MainDepth", "target": "minecraft:main", "use_depth_buffer": true }
+            ],
+            "output": "mb_out",
+            "uniforms": {
+                "MotionBlurData": [
+                    { "name": "Col0", "type": "vec4", "value": [ 1.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "Col1", "type": "vec4", "value": [ 0.0, 1.0, 0.0, 0.0 ] },
+                    { "name": "Col2", "type": "vec4", "value": [ 0.0, 0.0, 1.0, 0.0 ] },
+                    { "name": "Col3", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 1.0 ] },
+                    { "name": "Params", "type": "vec4", "value": [ 0.0, 0.11, 0.05, 192.0 ] },
+                    { "name": "ObjMeta", "type": "vec4", "value": [ 0.0, 1.777, 1.0, 0.14 ] },
+                    { "name": "WPos0", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos1", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos2", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos3", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos4", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos5", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos6", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos7", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WVel0", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WVel1", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WVel2", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WVel3", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WVel4", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WVel5", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WVel6", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WVel7", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:post/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                { "sampler_name": "In", "target": "mb_out" }
+            ],
+            "uniforms": {
+                "BlitConfig": [
+                    { "name": "ColorModulate", "type": "vec4", "value": [ 1.0, 1.0, 1.0, 1.0 ] }
+                ]
+            },
+            "output": "minecraft:main"
+        }
+    ]
+}

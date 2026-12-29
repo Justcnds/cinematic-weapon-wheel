@@ -1,0 +1,46 @@
+#version 150
+
+uniform sampler2D InSampler;
+uniform vec2 OutSize;
+uniform vec2 InSize;
+
+in vec2 texCoord;
+out vec4 fragColor;
+
+vec3 dec(vec2 uv) {
+    return pow(max(texture(InSampler, uv).rgb, vec3(0.0)), vec3(2.2));
+}
+
+vec3 enc(vec3 lin) {
+    return pow(clamp(lin, 0.0, 1.0), vec3(1.0 / 2.2));
+}
+
+void main() {
+    vec2 texel = 1.0 / max(InSize, vec2(1.0));
+    float x = texel.x;
+    float y = texel.y;
+
+    vec3 a = dec(texCoord + vec2(-2.0 * x,  2.0 * y));
+    vec3 b = dec(texCoord + vec2(     0.0,  2.0 * y));
+    vec3 c = dec(texCoord + vec2( 2.0 * x,  2.0 * y));
+
+    vec3 d = dec(texCoord + vec2(-2.0 * x,      0.0));
+    vec3 e = dec(texCoord);
+    vec3 f = dec(texCoord + vec2( 2.0 * x,      0.0));
+
+    vec3 g = dec(texCoord + vec2(-2.0 * x, -2.0 * y));
+    vec3 h = dec(texCoord + vec2(     0.0, -2.0 * y));
+    vec3 i = dec(texCoord + vec2( 2.0 * x, -2.0 * y));
+
+    vec3 j = dec(texCoord + vec2(-x,  y));
+    vec3 k = dec(texCoord + vec2( x,  y));
+    vec3 l = dec(texCoord + vec2(-x, -y));
+    vec3 m = dec(texCoord + vec2( x, -y));
+
+    vec3 downsample = e * 0.125;
+    downsample += (a + c + g + i) * 0.03125;
+    downsample += (b + d + f + h) * 0.0625;
+    downsample += (j + k + l + m) * 0.125;
+
+    fragColor = vec4(enc(downsample), 1.0);
+}

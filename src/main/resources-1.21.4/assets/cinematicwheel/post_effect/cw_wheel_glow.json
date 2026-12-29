@@ -1,0 +1,1160 @@
+{
+  "targets": {
+    "glow_mask": {},
+    "mip1": {
+      "width": 960,
+      "height": 540
+    },
+    "mip2": {
+      "width": 480,
+      "height": 270
+    },
+    "mip3": {
+      "width": 240,
+      "height": 135
+    },
+    "mip4": {
+      "width": 120,
+      "height": 68
+    },
+    "mip5": {
+      "width": 60,
+      "height": 34
+    },
+    "up4": {
+      "width": 120,
+      "height": 68
+    },
+    "up3": {
+      "width": 240,
+      "height": 135
+    },
+    "up2": {
+      "width": 480,
+      "height": 270
+    },
+    "up1": {
+      "width": 960,
+      "height": 540
+    },
+    "glow_out": {}
+  },
+  "passes": [
+    {
+      "program": "cinematicwheel:post/cw_glow_mask",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "MainDepth",
+          "target": "minecraft:main",
+          "use_depth_buffer": true
+        }
+      ],
+      "output": "glow_mask",
+      "uniforms": [
+        {
+          "name": "GlowCount",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "GlowR",
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "name": "GlowG",
+          "values": [
+            0.9
+          ]
+        },
+        {
+          "name": "GlowB",
+          "values": [
+            0.7
+          ]
+        },
+        {
+          "name": "NearPlane",
+          "values": [
+            0.05
+          ]
+        },
+        {
+          "name": "FarPlane",
+          "values": [
+            192.0
+          ]
+        },
+        {
+          "name": "Aspect",
+          "values": [
+            1.777
+          ]
+        },
+        {
+          "name": "StarEnabled",
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "name": "W0X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W0Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W0Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W0W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W1X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W1Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W1Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W1W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W2X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W2Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W2Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W2W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W3X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W3Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W3Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W3W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W4X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W4Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W4Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W4W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W5X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W5Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W5Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W5W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W6X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W6Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W6Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W6W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W7X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W7Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W7Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W7W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G0X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G0Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G0Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G0W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G1X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G1Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G1Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G1W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G2X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G2Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G2Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G2W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G3X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G3Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G3Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G3W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G4X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G4Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G4Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G4W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G5X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G5Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G5Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G5W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G6X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G6Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G6Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G6W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G7X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G7Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G7Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G7W",
+          "values": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_downsample",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "glow_mask",
+          "bilinear": true
+        }
+      ],
+      "output": "mip1"
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_downsample",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "mip1",
+          "bilinear": true
+        }
+      ],
+      "output": "mip2"
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_downsample",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "mip2",
+          "bilinear": true
+        }
+      ],
+      "output": "mip3"
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_downsample",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "mip3",
+          "bilinear": true
+        }
+      ],
+      "output": "mip4"
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_downsample",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "mip4",
+          "bilinear": true
+        }
+      ],
+      "output": "mip5"
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_upsample",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "mip5",
+          "bilinear": true
+        },
+        {
+          "sampler_name": "Prev",
+          "target": "mip4",
+          "bilinear": true
+        }
+      ],
+      "output": "up4",
+      "uniforms": [
+        {
+          "name": "TentRadius",
+          "values": [
+            1.15
+          ]
+        },
+        {
+          "name": "CoarseWeight",
+          "values": [
+            0.68
+          ]
+        },
+        {
+          "name": "FineWeight",
+          "values": [
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_upsample",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "up4",
+          "bilinear": true
+        },
+        {
+          "sampler_name": "Prev",
+          "target": "mip3",
+          "bilinear": true
+        }
+      ],
+      "output": "up3",
+      "uniforms": [
+        {
+          "name": "TentRadius",
+          "values": [
+            1.15
+          ]
+        },
+        {
+          "name": "CoarseWeight",
+          "values": [
+            0.66
+          ]
+        },
+        {
+          "name": "FineWeight",
+          "values": [
+            0.48
+          ]
+        }
+      ]
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_upsample",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "up3",
+          "bilinear": true
+        },
+        {
+          "sampler_name": "Prev",
+          "target": "mip2",
+          "bilinear": true
+        }
+      ],
+      "output": "up2",
+      "uniforms": [
+        {
+          "name": "TentRadius",
+          "values": [
+            1.15
+          ]
+        },
+        {
+          "name": "CoarseWeight",
+          "values": [
+            0.64
+          ]
+        },
+        {
+          "name": "FineWeight",
+          "values": [
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_upsample",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "up2",
+          "bilinear": true
+        },
+        {
+          "sampler_name": "Prev",
+          "target": "mip1",
+          "bilinear": true
+        }
+      ],
+      "output": "up1",
+      "uniforms": [
+        {
+          "name": "TentRadius",
+          "values": [
+            1.15
+          ]
+        },
+        {
+          "name": "CoarseWeight",
+          "values": [
+            0.62
+          ]
+        },
+        {
+          "name": "FineWeight",
+          "values": [
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "program": "cinematicwheel:post/cw_glow_composite",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "MainDepth",
+          "target": "minecraft:main",
+          "use_depth_buffer": true
+        },
+        {
+          "sampler_name": "Mask",
+          "target": "glow_mask"
+        },
+        {
+          "sampler_name": "Bloom",
+          "target": "up1",
+          "bilinear": true
+        }
+      ],
+      "output": "glow_out",
+      "uniforms": [
+        {
+          "name": "GlowCount",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "GlowR",
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "name": "GlowG",
+          "values": [
+            0.9
+          ]
+        },
+        {
+          "name": "GlowB",
+          "values": [
+            0.7
+          ]
+        },
+        {
+          "name": "NearPlane",
+          "values": [
+            0.05
+          ]
+        },
+        {
+          "name": "FarPlane",
+          "values": [
+            192.0
+          ]
+        },
+        {
+          "name": "Aspect",
+          "values": [
+            1.777
+          ]
+        },
+        {
+          "name": "StarEnabled",
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "name": "W0X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W0Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W0Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W0W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W1X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W1Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W1Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W1W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W2X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W2Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W2Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W2W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W3X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W3Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W3Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W3W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W4X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W4Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W4Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W4W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W5X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W5Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W5Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W5W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W6X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W6Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W6Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W6W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W7X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W7Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W7Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "W7W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G0X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G0Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G0Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G0W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G1X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G1Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G1Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G1W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G2X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G2Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G2Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G2W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G3X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G3Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G3Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G3W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G4X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G4Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G4Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G4W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G5X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G5Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G5Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G5W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G6X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G6Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G6Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G6W",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G7X",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G7Y",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G7Z",
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "name": "G7W",
+          "values": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "program": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "glow_out"
+        }
+      ],
+      "output": "minecraft:main"
+    }
+  ]
+}

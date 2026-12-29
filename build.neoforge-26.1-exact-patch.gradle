@@ -1,0 +1,128 @@
+plugins {
+    id 'java-library'
+}
+
+version = property('mod_version')
+group = property('maven_group')
+
+def targetMc = stonecutter.current.version
+def javaVer = Integer.parseInt(property('java_version'))
+apply from: rootProject.file("qa-client-mixins.gradle")
+def clientMixinValues = project.ext.qaClientMixinValues.call(targetMc, javaVer)
+// NeoForge #3879: compile and register a tiny ordering fix only on the
+// exact affected official 26.4.1 / 26.4.1.7-beta target. Other loaders and
+// patch artifacts do not even contain the compat sources.
+if (targetMc == "26.4" && property("minecraft_version").toString() == "26.4.1" &&
+        property("neoforge_version").toString() == "26.4.1.7-beta") {
+    sourceSets.main.java.srcDir(rootProject.file("src/main/java-26.4.1-nf-compat"))
+    project.ext.qaExpectedCommonMixins = ["compat.Nf2641OutboundProtocolFenceMixin"].asImmutable()
+    clientMixinValues.common_mixins = groovy.json.JsonOutput.toJson(project.ext.qaExpectedCommonMixins)
+}
+
+base {
+    archivesName = "cinematicwheel-${project.version}+mc${targetMc}-neoforge"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVer)
+    }
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+// Additional exact 26.1 patch compatibility adapter; standard Java + real Stonecutter.
+// This deliberately uses no Loom or ModDevGradle; official 26.1 is un-obfuscated.
+apply from: rootProject.file("portable-compile-inputs.gradle")
+def compiledInputs = project.ext.cwExactCompileInputs.call()
+dependencies {
+    compileOnly files(compiledInputs)
+}
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.add("-proc:none")
+}
+
+def shaderOverlayDir = null
+if (stonecutter.eval(targetMc, "<=1.21.1")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.1")
+} else if (stonecutter.eval(targetMc, "<=1.21.4")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.4")
+} else if (stonecutter.eval(targetMc, "<=1.21.5")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.5")
+} else if (stonecutter.eval(targetMc, "<26.1")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.8")
+}
+if (shaderOverlayDir != null) {
+    sourceSets.main.resources.exclude("assets/cinematicwheel/post_effect/**", "assets/cinematicwheel/shaders/**")
+}
+
+// Actual MC 1.20.4 client version.json resource pack format is 22.
+if (targetMc == "1.20.4" || targetMc == "26.1" || targetMc == "26.2" || targetMc == "26.3" || targetMc == "26.4") {
+    sourceSets.main.resources.exclude("pack.mcmeta")
+}
+
+def metadataValues = [
+        version: project.version.toString(),
+        minecraft_range: "[" + project.property("minecraft_version").toString() + "]",
+        neoforge_range: "[" + project.property("neoforge_version").toString() + ",)"
+]
+
+processResources {
+    // Official 26.3 uses screenquad for post-processing; 26.4 renamed it.
+    // Only this exact target's own post-effect vertex references differ.
+    if (targetMc == "26.1" || targetMc == "26.2" || targetMc == "26.3") {
+        filesMatching("assets/cinematicwheel/post_effect/*.json") {
+            filter { String line -> line.replace("minecraft:core/screentriangle", "minecraft:core/screenquad") }
+        }
+    }
+    inputs.properties metadataValues
+    inputs.properties clientMixinValues
+    exclude "fabric.mod.json"
+    if (targetMc == "26.4") {
+        from(rootProject.file("src/main/resources-26.4-meta"))
+    }
+    if (targetMc == "26.3") {
+        from(rootProject.file("src/main/resources-26.3-meta"))
+    }
+    if (targetMc == "26.2") {
+        from(rootProject.file("src/main/resources-26.2-meta"))
+    }
+    if (targetMc == "26.1") {
+        from(rootProject.file("src/main/resources-26.1-meta"))
+    }
+    if (stonecutter.eval(targetMc, "<=1.20.4")) {
+        exclude "META-INF/neoforge.mods.toml"
+        from(rootProject.file("src/main/resources-1.20.4-nf"))
+    }
+    if (shaderOverlayDir != null) {
+        from(shaderOverlayDir)
+    }
+    filesMatching(["META-INF/neoforge.mods.toml", "META-INF/mods.toml"]) {
+        expand metadataValues
+    }
+    filesMatching("*.mixins.json") {
+        expand clientMixinValues
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVer
+}
+
+jar {
+    manifest {
+        attributes("Build-Backend": "Gradle-Java-Official-Named-26.1", "Build-Minecraft-Exact": "26.1")
+    }
+    archiveFileName = "cinematicwheel-${project.version}+mc${project.property('minecraft_version')}-neoforge.jar"
+}
+
+tasks.register('stageProductionCandidate', Copy) {
+    dependsOn tasks.named('jar')
+    from tasks.named('jar').flatMap { it.archiveFile }
+    into rootProject.layout.buildDirectory.dir("release")
+}
+apply from: rootProject.file("qa-verify-artifact.gradle")
+project.ext.qaRegisterArtifactCheck.call("jar", "neoforge", targetMc, javaVer, metadataValues)
+tasks.named('stageProductionCandidate') { dependsOn tasks.named('verifyReleaseArtifact') }
+tasks.named('build') { finalizedBy tasks.named('stageProductionCandidate') }

@@ -1,0 +1,79 @@
+{
+  "vertex": "cinematicwheel:post/cw_fullscreen",
+  "fragment": "cinematicwheel:post/cw_glow_upsample",
+  "samplers": [
+    {
+      "name": "InSampler"
+    },
+    {
+      "name": "PrevSampler"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ProjMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "InSize",
+      "type": "float",
+      "count": 2,
+      "values": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "OutSize",
+      "type": "float",
+      "count": 2,
+      "values": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "TentRadius",
+      "type": "float",
+      "count": 1,
+      "values": [
+        1.15
+      ]
+    },
+    {
+      "name": "CoarseWeight",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.65
+      ]
+    },
+    {
+      "name": "FineWeight",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.45
+      ]
+    }
+  ]
+}

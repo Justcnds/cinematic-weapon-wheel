@@ -1,0 +1,9 @@
+{
+	"key.cinematicwheel.open": "呼出武器轮盘",
+	"key.cinematicwheel.tuner": "打开轮盘实时调试",
+	"category.cinematicwheel": "电影级武器轮盘",
+	"key.category.cinematicwheel.main": "电影级武器轮盘",
+	"key.categories.cinematicwheel": "电影级武器轮盘",
+	"cinematicwheel.hud.empty": "背包中没有工具或武器",
+	"cinematicwheel.hud.hint": "滚轮切换  •  松开 %s 装备"
+}

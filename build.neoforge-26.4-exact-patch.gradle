@@ -1,0 +1,136 @@
+plugins {
+    id 'java-library'
+}
+
+version = property('mod_version')
+group = property('maven_group')
+
+def targetMc = stonecutter.current.version
+def javaVer = Integer.parseInt(property('java_version'))
+apply from: rootProject.file("qa-client-mixins.gradle")
+def clientMixinValues = project.ext.qaClientMixinValues.call(targetMc, javaVer)
+// Extra official 26.4/.34 only: generate exact-version fence from the already
+// validated .1 source, replacing only precise runtime pair/comment/message.
+if (targetMc != "26.4" || property("minecraft_version").toString() != "26.4" ||
+        property("neoforge_version").toString() != "26.4.0.34-beta")
+    throw new GradleException("Exact patch adapter fence pair mismatch")
+def originalFence = rootProject.file("src/main/java-26.4.1-nf-compat")
+def generatedFence = layout.buildDirectory.dir("generated/exact26.4NfFence")
+def generateFence = tasks.register("generateExactPatchFence") {
+    inputs.dir(originalFence)
+    inputs.property("exactMc", "26.4")
+    inputs.property("exactNf", "26.4.0.34-beta")
+    outputs.dir(generatedFence)
+    doLast {
+        def sourceFiles = fileTree(originalFence).matching { include "**/*.java" }.files.sort()
+        if (sourceFiles.size() != 2) throw new GradleException("Fence source inventory changed")
+        sourceFiles.each { src ->
+            def rel = originalFence.toPath().relativize(src.toPath()).toString()
+            def dst = new File(generatedFence.get().asFile,rel)
+            dst.parentFile.mkdirs()
+            def prior = src.getText("UTF-8")
+            def result = prior.replace("26.4.1.7-beta","26.4.0.34-beta")
+                              .replace("26.4.1","26.4")
+            if (prior == result || result.contains("26.4.1"))
+                throw new GradleException("Exact fence pair substitution invalid " + src.name)
+            dst.setText(result,"UTF-8")
+        }
+        println("QA_PATCH_EXACT_FENCE_GENERATED 26.4/26.4.0.34-beta 2")
+    }
+}
+sourceSets.main.java.srcDir(generatedFence)
+tasks.named("compileJava") { dependsOn generateFence }
+project.ext.qaExpectedCommonMixins = ["compat.Nf2641OutboundProtocolFenceMixin"].asImmutable()
+clientMixinValues.common_mixins = groovy.json.JsonOutput.toJson(project.ext.qaExpectedCommonMixins)
+
+base {
+    archivesName = "cinematicwheel-${project.version}+mc${targetMc}-neoforge"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVer)
+    }
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+// Additional exact 26.4 patch compatibility adapter; standard Java + real Stonecutter.
+// This deliberately uses no Loom or ModDevGradle; official 26.4 is un-obfuscated.
+apply from: rootProject.file("portable-compile-inputs.gradle")
+def compiledInputs = project.ext.cwExactCompileInputs.call()
+dependencies {
+    compileOnly files(compiledInputs)
+}
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.add("-proc:none")
+}
+
+def shaderOverlayDir = null
+if (stonecutter.eval(targetMc, "<=1.21.1")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.1")
+} else if (stonecutter.eval(targetMc, "<=1.21.4")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.4")
+} else if (stonecutter.eval(targetMc, "<=1.21.5")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.5")
+} else if (stonecutter.eval(targetMc, "<26.1")) {
+    shaderOverlayDir = rootProject.file("src/main/resources-1.21.8")
+}
+if (shaderOverlayDir != null) {
+    sourceSets.main.resources.exclude("assets/cinematicwheel/post_effect/**", "assets/cinematicwheel/shaders/**")
+}
+
+// Actual MC 1.20.4 client version.json resource pack format is 22.
+if (targetMc == "1.20.4" || targetMc == "26.4") {
+    sourceSets.main.resources.exclude("pack.mcmeta")
+}
+
+def metadataValues = [
+        version: project.version.toString(),
+        minecraft_range: "[" + project.property("minecraft_version").toString() + "]",
+        neoforge_range: "[" + project.property("neoforge_version").toString() + ",)"
+]
+
+processResources {
+    inputs.properties metadataValues
+    inputs.properties clientMixinValues
+    exclude "fabric.mod.json"
+    if (targetMc == "26.4") {
+        from(rootProject.file("src/main/resources-26.4-meta"))
+    }
+    if (stonecutter.eval(targetMc, "<=1.20.4")) {
+        exclude "META-INF/neoforge.mods.toml"
+        from(rootProject.file("src/main/resources-1.20.4-nf"))
+    }
+    if (shaderOverlayDir != null) {
+        from(shaderOverlayDir)
+    }
+    filesMatching(["META-INF/neoforge.mods.toml", "META-INF/mods.toml"]) {
+        expand metadataValues
+    }
+    filesMatching("*.mixins.json") {
+        expand clientMixinValues
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVer
+}
+
+jar {
+    manifest {
+        attributes("Build-Backend": "Gradle-Java-Official-Named-26.4", "Build-Minecraft-Exact": "26.4")
+    }
+    archiveFileName = "cinematicwheel-${project.version}+mc${project.property('minecraft_version')}-neoforge.jar"
+}
+
+tasks.register('stageProductionCandidate', Copy) {
+    dependsOn tasks.named('jar')
+    from tasks.named('jar').flatMap { it.archiveFile }
+    into rootProject.layout.buildDirectory.dir("release")
+}
+apply from: rootProject.file("qa-verify-artifact.gradle")
+project.ext.qaRegisterArtifactCheck.call("jar", "neoforge", targetMc, javaVer, metadataValues)
+tasks.named('stageProductionCandidate') { dependsOn tasks.named('verifyReleaseArtifact') }
+tasks.named('build') { finalizedBy tasks.named('stageProductionCandidate') }

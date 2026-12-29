@@ -1,0 +1,78 @@
+plugins {
+    id 'java-library'
+}
+
+version = property('mod_version')
+group = property('maven_group')
+
+def targetMc = stonecutter.current.version
+def javaVer = Integer.parseInt(property('java_version'))
+apply from: rootProject.file("qa-client-mixins.gradle")
+def clientMixinValues = project.ext.qaClientMixinValues.call(targetMc, javaVer)
+
+// Additional exact 26.1.1 patch compatibility adapter; standard Java + real Stonecutter.
+// This deliberately uses no Loom or ModDevGradle; official 26.1.1 is un-obfuscated.
+apply from: rootProject.file("portable-compile-inputs.gradle")
+def compiledInputs = project.ext.cwExactCompileInputs.call()
+dependencies {
+    compileOnly files(compiledInputs)
+}
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.add("-proc:none")
+}
+
+def metadataValues = [
+        version: project.version.toString(),
+        minecraft_dependency: "=" + project.property("minecraft_version").toString(),
+        java_dependency: ">=" + javaVer,
+        fabric_loader_dependency: ">=" + project.property("loader_version").toString()
+]
+
+processResources {
+    // Official 26.3 uses screenquad for post-processing; 26.4 renamed it.
+    // Only this exact target's own post-effect vertex references differ.
+    if (targetMc == "26.1" || targetMc == "26.2" || targetMc == "26.3") {
+        filesMatching("assets/cinematicwheel/post_effect/*.json") {
+            filter { String line -> line.replace("minecraft:core/screentriangle", "minecraft:core/screenquad") }
+        }
+    }
+    inputs.properties metadataValues
+    inputs.properties clientMixinValues
+    exclude "META-INF/neoforge.mods.toml", "META-INF/mods.toml", "pack.mcmeta"
+    filesMatching("fabric.mod.json") {
+        expand metadataValues
+    }
+    filesMatching("*.mixins.json") {
+        expand clientMixinValues
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVer)
+    }
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = javaVer
+    it.options.encoding = "UTF-8"
+}
+
+jar {
+    manifest {
+        attributes("Build-Backend": "Gradle-Java-Official-Named-26.1.1", "Build-Minecraft-Exact": "26.1.1", "Fabric-Minecraft-Version": "26.1.1")
+    }
+    archiveFileName = "cinematicwheel-${project.version}+mc${project.property('minecraft_version')}-fabric.jar"
+}
+
+tasks.register('stageProductionCandidate', Copy) {
+    dependsOn tasks.named('jar')
+    from tasks.named('jar').flatMap { it.archiveFile }
+    into rootProject.layout.buildDirectory.dir("release")
+}
+apply from: rootProject.file("qa-verify-artifact.gradle")
+project.ext.qaRegisterArtifactCheck.call("jar", "fabric", targetMc, javaVer, metadataValues)
+tasks.named('stageProductionCandidate') { dependsOn tasks.named('verifyReleaseArtifact') }
+tasks.named('build') { finalizedBy tasks.named('stageProductionCandidate') }

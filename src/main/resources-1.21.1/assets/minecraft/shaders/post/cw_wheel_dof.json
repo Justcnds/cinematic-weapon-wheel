@@ -1,0 +1,38 @@
+{
+    "targets": [
+        "coc_color",
+        "bokeh",
+        "bokeh_smooth",
+        "final_out"
+    ],
+    "passes": [
+        {
+            "name": "cw_dof_coc",
+            "intarget": "minecraft:main",
+            "outtarget": "coc_color"
+        },
+        {
+            "name": "cw_dof_bokeh",
+            "intarget": "coc_color",
+            "outtarget": "bokeh"
+        },
+        {
+            "name": "cw_dof_tent",
+            "intarget": "bokeh",
+            "outtarget": "bokeh_smooth"
+        },
+        {
+            "name": "cw_dof_composite",
+            "intarget": "minecraft:main",
+            "outtarget": "final_out",
+            "auxtargets": [
+                { "name": "BokehSampler", "id": "bokeh_smooth" }
+            ]
+        },
+        {
+            "name": "blit",
+            "intarget": "final_out",
+            "outtarget": "minecraft:main"
+        }
+    ]
+}

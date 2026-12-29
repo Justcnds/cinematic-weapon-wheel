@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "cinematicwheel",
+  "version": "${version}",
+  "name": "Cinematic Weapon Wheel",
+  "description": "A cinematic 3D over-the-shoulder floating weapon & tool wheel with singleplayer bullet-time slow motion, background bokeh desaturation, and buttery-smooth scroll selection.",
+  "authors": [
+    "Justcnds"
+  ],
+  "license": "MIT",
+  "icon": "assets/cinematicwheel/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.justcnds.cinematicwheel.CinematicWheelMod"
+    ],
+    "client": [
+      "io.github.justcnds.cinematicwheel.client.CinematicWheelClient"
+    ]
+  },
+  "mixins": [
+    "cinematicwheel.mixins.json",
+    {
+      "config": "cinematicwheel.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": "${fabric_loader_dependency}",
+    "minecraft": "${minecraft_dependency}",
+    "java": "${java_dependency}",
+    "fabric-api": "*"
+  }
+}

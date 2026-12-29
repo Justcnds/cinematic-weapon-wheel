@@ -1,0 +1,44 @@
+import groovy.json.JsonOutput
+// Keep the exact source-preprocessing version gates here; verifyQaArtifact
+// independently requires every registered mixin and plugin class in the jar.
+ext.qaClientMixinValues = { String mc, int javaVer ->
+    def names = ['GuiHudHideMixin',
+         'MouseScrollMixin',
+         'MouseLookMixin',
+         'CameraShoulderMixin',
+         'FirstPersonHandHideMixin',
+         'FovLockMixin',
+         'PlayerFadeMixin',
+         'ThirdPersonHeldItemHideMixin',
+         'BlockOutlineHideMixin',
+         'BlurEffectMixin',
+         'PostChainAccessor',
+         'PostPassAccessor',
+         'SoundSlowMoMixin',
+         'ViewBobMixin',
+         'InventoryScreenOverlayMixin',
+         'RecipeBookScreenOverlayMixin',
+         'ScreenEffectMixin',
+         'TerrainFadeShaderMixin',
+         'GlobalSettingsUniformMixin',
+         'LevelRenderSubmitMixin',
+         'compat.SodiumGlobalUniformsMixin',
+         'compat.iris.IrisCommonUniformsMixin',
+         'compat.iris.IrisTransformPatcherMixin']
+    if (!stonecutter.eval(mc, ">=1.21.8"))
+        names.removeAll(["PostPassAccessor", "GlobalSettingsUniformMixin", "compat.SodiumGlobalUniformsMixin"])
+    if (!stonecutter.eval(mc, "<=1.21.1") && !stonecutter.eval(mc, ">=1.21.8"))
+        names.remove("PostChainAccessor")
+    // Before 1.21.3 the Stonecutter source emits a plain class stub, no @Mixin.
+    if (!stonecutter.eval(mc, ">=1.21.3"))
+        names.remove("RecipeBookScreenOverlayMixin")
+    if (!stonecutter.eval(mc, ">=26.1"))
+        names.remove("compat.iris.IrisTransformPatcherMixin")
+    if (stonecutter.eval(mc, "<=1.21.1")) names.add("TerrainFadeClassicApplyMixin")
+    if (mc == "1.21.5") names.addAll(["TerrainFadeLegacyPipelineMixin", "TerrainFadeLegacyPassMixin"])
+    if (mc == "1.21.8" || mc == "1.21.10") names.addAll(["TerrainFadeGlobalsPipelineMixin", "TerrainFadeGlobalsDrawMixin"])
+    if (mc == "1.21.11") names.add("TerrainFadeGlobalsDrawMixin")
+    project.ext.qaExpectedClientMixins = names.asImmutable()
+    project.ext.qaExpectedCommonMixins = [].asImmutable()
+    return [java_version: javaVer, client_mixins: JsonOutput.toJson(names), common_mixins: JsonOutput.toJson([])]
+}

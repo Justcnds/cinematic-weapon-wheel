@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "io.github.justcnds.cinematicwheel.client.mixin",
+  "plugin": "io.github.justcnds.cinematicwheel.client.mixin.CinematicWheelMixinPlugin",
+  "compatibilityLevel": "JAVA_${java_version}",
+  "client": ${client_mixins},
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}

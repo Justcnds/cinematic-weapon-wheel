@@ -1,0 +1,210 @@
+import groovy.json.JsonSlurper
+import java.util.zip.ZipFile
+import java.util.jar.Manifest
+
+// Dependency-free exact JVM classfile class-annotation read. No class loading,
+// no reference-string heuristic, no external ASM dependency.
+def qaHasClassMixin = { byte[] bytecode ->
+    def f = new DataInputStream(new ByteArrayInputStream(bytecode))
+    if (f.readInt() != -889275714) throw new GradleException("Bad classfile magic")
+    f.skipNBytes(4)
+    int count = f.readUnsignedShort()
+    def utf = [:]
+    for (int i = 1; i < count; i++) {
+        int tag = f.readUnsignedByte()
+        switch (tag) {
+            case 1: utf[i] = f.readUTF(); break
+            case 3: case 4: f.skipNBytes(4); break
+            case 5: case 6: f.skipNBytes(8); i++; break
+            case 7: case 8: case 16: case 19: case 20: f.skipNBytes(2); break
+            case 9: case 10: case 11: case 12: case 17: case 18: f.skipNBytes(4); break
+            case 15: f.skipNBytes(3); break
+            default: throw new GradleException("Unexpected classfile constant tag " + tag)
+        }
+    }
+    f.skipNBytes(6)
+    f.skipNBytes(2L * f.readUnsignedShort())
+    // fields_info and methods_info: skip attributes, never count annotations there.
+    2.times {
+        int members = f.readUnsignedShort()
+        members.times {
+            f.skipNBytes(6)
+            int attrs = f.readUnsignedShort()
+            attrs.times {
+                f.skipNBytes(2)
+                f.skipNBytes(Integer.toUnsignedLong(f.readInt()))
+            }
+        }
+    }
+    boolean found = false
+    int attrs = f.readUnsignedShort()
+    attrs.times {
+        String name = utf[f.readUnsignedShort()]
+        long length = Integer.toUnsignedLong(f.readInt())
+        if (name == "RuntimeVisibleAnnotations" || name == "RuntimeInvisibleAnnotations") {
+            if (length > bytecode.length) throw new GradleException("Invalid class annotation attribute length")
+            byte[] payload = f.readNBytes((int) length)
+            if (payload.length != length) throw new GradleException("Truncated class annotation attribute")
+            def a = new DataInputStream(new ByteArrayInputStream(payload))
+            Closure readAnnotation
+            Closure skipValue
+            skipValue = {
+                char tag = (char) a.readUnsignedByte()
+                if ("BCDFIJSZsc".indexOf((int) tag) >= 0) a.skipNBytes(2)
+                else if (tag == ('e' as char)) a.skipNBytes(4)
+                else if (tag == ('@' as char)) readAnnotation.call()
+                else if (tag == ('[' as char)) {
+                    int n = a.readUnsignedShort()
+                    n.times { skipValue.call() }
+                } else throw new GradleException("Unexpected annotation element tag " + tag)
+            }
+            readAnnotation = {
+                String descriptor = utf[a.readUnsignedShort()]
+                int pairs = a.readUnsignedShort()
+                pairs.times { a.skipNBytes(2); skipValue.call() }
+                return descriptor
+            }
+            int n = a.readUnsignedShort()
+            n.times {
+                if (readAnnotation.call() == "Lorg/spongepowered/asm/mixin/Mixin;") found = true
+            }
+            if (a.available() != 0) throw new GradleException("Invalid class annotation structure")
+        } else f.skipNBytes(length)
+    }
+    if (f.available() != 0) throw new GradleException("Unexpected trailing classfile bytes")
+    return found
+}
+
+// QA-only build guard: a failed archive proof prevents copyToReleases (E candidate qa-jars).
+ext.qaRegisterArtifactCheck = { String artifactName, String loader, String targetMc, int javaVer, Map values ->
+    def artifact = tasks.named(artifactName)
+    tasks.register("verifyReleaseArtifact") {
+        dependsOn artifact
+        inputs.file(artifact.flatMap { it.archiveFile })
+        doLast {
+            File f = artifact.get().archiveFile.get().asFile
+            new ZipFile(f).withCloseable { zip ->
+                // Build-time release gate only. Runs inside existing artifact and metadata verification.
+                // Reject debug/loader code even when called indirectly or present in a renamed class.
+                def rawMarkers = ['QaTestDriver','QaProtocol','HotReloadManager','HotWheelBridge','cinematicwheel.qa',
+                    'hot.jar','java/net/URLClassLoader','cmd-%08d','qaBeginRenderFrame','qaInvokeControl','qaRegister',
+                    'qaTogglePlayerSlot','qaFly','qaActiveTab','qaSetInitialTab','qaRefreshWidgets','[QA]','[QA-STATE]',
+                    'QA_RECONNECT_FIXTURE']
+                def requiredClasses = ['CinematicWheelMod','client/CinematicWheelClient','client/gui/TunerScreen',
+                    'client/gui/InventoryWheelOverlay','client/render/WheelOverlayRenderer','client/render/FloatingWeaponWorldRenderer',
+                    'client/state/WheelState']
+                requiredClasses.each { n -> if (!zip.getEntry('io/github/justcnds/cinematicwheel/' + n + '.class')) throw new GradleException('Release product class missing: ' + n) }
+                def seenNames = new HashSet<String>()
+                zip.entries().each { e ->
+                    String entry = e.name
+                    String low = entry.toLowerCase(java.util.Locale.ROOT)
+                    if (!seenNames.add(low)) throw new GradleException('Duplicate artifact path: ' + entry)
+                    if (entry.contains('\\') || entry.startsWith('/') || entry.tokenize('/').contains('..') ||
+                        low.endsWith('.jar') || low.endsWith('.zip') || low.endsWith('.exe') || low.endsWith('.dll') ||
+                        low.endsWith('.so') || low.endsWith('.dylib') || low.contains('/qa/') || low.contains('/client/hot/') ||
+                        low.contains('qa-support') || low.contains('qa-dev'))
+                        throw new GradleException('Unapproved release member: ' + entry)
+                    if (!e.directory && (low.endsWith('.class') || low.endsWith('.json') || low.endsWith('.toml') || low.endsWith('.mf') || low.endsWith('.properties'))) {
+                        if (e.size < 0 || e.size > 8_388_608) throw new GradleException('Unexpected payload size: ' + entry)
+                        String body = zip.getInputStream(e).withCloseable { i -> new String(i.readAllBytes(), java.nio.charset.StandardCharsets.ISO_8859_1) }
+                        def hit = rawMarkers.find { body.contains(it) || entry.contains(it) }
+                        if (hit != null) throw new GradleException('Development-only marker in release: ' + entry + ' (' + hit + ')')
+                    }
+                }
+                def readText = { String name ->
+                    def e = zip.getEntry(name)
+                    if (e == null) throw new GradleException("QA artifact missing " + name)
+                    zip.getInputStream(e).withCloseable { it.getText("UTF-8") }
+                }
+                def mf = new Manifest(new ByteArrayInputStream(readText("META-INF/MANIFEST.MF").getBytes("UTF-8")))
+                def attrs = mf.mainAttributes
+                def expectedNode = targetMc + "-" + loader
+                // Actual official-patch adapters use distinct Gradle node labels,
+                // but preserve the logical Stonecutter compatibility version.
+                def exactPatch = project.findProperty("minecraft_version")?.toString()
+                if (project.name == exactPatch + "-exact-" + loader) {
+                    def expectedLogical = ["26.1": "26.1", "26.1.1": "26.1", "26.4": "26.4"]
+                    if (expectedLogical[exactPatch] != targetMc ||
+                        attrs.getValue("Build-Minecraft-Exact") != exactPatch ||
+                        attrs.getValue("Build-Backend") != "Gradle-Java-Official-Named-" + exactPatch)
+                        throw new GradleException("QA exact official patch node metadata mismatch")
+                    expectedNode = project.name
+                }
+                if (attrs.getValue("Stonecutter-Node-Project") != expectedNode)
+                    throw new GradleException("QA artifact node manifest mismatch")
+                def majors = zip.entries().findAll { it.name.startsWith("io/github/justcnds/") && it.name.endsWith(".class") }.collect { e ->
+                    zip.getInputStream(e).withCloseable { input ->
+                        byte[] b = input.readNBytes(8)
+                        if (b.length != 8) throw new GradleException("Truncated class " + e.name)
+                        ((b[6] & 255) << 8) | (b[7] & 255)
+                    }
+                }.toSet()
+                if (majors != ([javaVer + 44] as Set)) throw new GradleException("QA artifact classfile Java mismatch: " + majors)
+                def mixins = ["cinematicwheel.mixins.json", "cinematicwheel.client.mixins.json"]
+                mixins.each { n ->
+                    def j = new JsonSlurper().parseText(readText(n))
+                    if (j.compatibilityLevel != "JAVA_" + javaVer)
+                        throw new GradleException("QA artifact mixin Java mismatch: " + n)
+                    if (j.required != true || j.injectors?.defaultRequire != 1)
+                        throw new GradleException("QA artifact mixin config not strict: " + n)
+                    def entries = (j.mixins ?: []) + (j.client ?: []) + (j.server ?: [])
+                    if (entries.size() != entries.toSet().size())
+                        throw new GradleException("Duplicate QA mixin entries " + n)
+                    entries.each { m ->
+                        String clazz = (j.package + "." + m).replace(".", "/") + ".class"
+                        def entry = zip.getEntry(clazz)
+                        if (entry == null)
+                            throw new GradleException("QA registered mixin class absent: " + clazz)
+                        byte[] bytecode = zip.getInputStream(entry).withCloseable { it.readAllBytes() }
+                        if (!qaHasClassMixin.call(bytecode))
+                            throw new GradleException("QA registered class lacks class-level @Mixin annotation: " + clazz)
+                    }
+                    if (j.plugin && zip.getEntry(j.plugin.replace(".", "/") + ".class") == null)
+                        throw new GradleException("QA registered mixin plugin class absent: " + j.plugin)
+                    if (n == "cinematicwheel.mixins.json" && (j.mixins ?: []) != (project.ext.qaExpectedCommonMixins ?: []))
+                        throw new GradleException("QA common mixin target list mismatch: " + j.mixins)
+                    if (n == "cinematicwheel.client.mixins.json" && j.client != project.ext.qaExpectedClientMixins)
+                        throw new GradleException("QA client mixin target list mismatch: " + j.client)
+                    println("QA_ARTIFACT_MIXIN_CLASS_PASS " + n + " " + entries.size())
+                    println("QA_ARTIFACT_MIXIN_ANNOTATION_PASS " + n + " " + entries.size())
+                }
+                if (loader == "fabric") {
+                    def d = new JsonSlurper().parseText(readText("fabric.mod.json"))
+                    if (d.depends.minecraft != values.minecraft_dependency || d.depends.java != values.java_dependency ||
+                        d.depends.fabricloader != values.fabric_loader_dependency)
+                        throw new GradleException("QA Fabric dependencies mismatch: " + d.depends)
+                    if (attrs.getValue("Fabric-Minecraft-Version") != project.property("minecraft_version").toString())
+                        throw new GradleException("QA Fabric compile manifest MC mismatch")
+                    def refs = d.mixins.collect { it instanceof String ? it : it.config }.toSet()
+                    if (refs != mixins.toSet()) throw new GradleException("QA Fabric mixin registration mismatch")
+                } else {
+                    String descriptor = zip.getEntry("META-INF/neoforge.mods.toml") ? "META-INF/neoforge.mods.toml" : "META-INF/mods.toml"
+                    String text = readText(descriptor)
+                    def blocks = text.split("\\[\\[dependencies\\.cinematicwheel\\]\\]")
+                    def requiredDeps = loader == "forge" ? ["minecraft": values.minecraft_range, "forge": values.forge_range] : ["minecraft": values.minecraft_range, "neoforge": values.neoforge_range]
+                    if (loader == "forge") {
+                        if (descriptor != "META-INF/mods.toml" || !text.contains('loaderVersion="' + values.forge_loader_range + '"'))
+                            throw new GradleException("QA Forge javafml loader metadata mismatch")
+                        if (zip.getEntry("cinematicwheel.refmap.json") == null)
+                            throw new GradleException("QA Forge actual SRG mixin refmap missing")
+                        mixins.each { n ->
+                            def j = new JsonSlurper().parseText(readText(n))
+                            if (j.refmap != "cinematicwheel.refmap.json")
+                                throw new GradleException("QA Forge refmap registration missing: " + n)
+                        }
+                    }
+                    requiredDeps.each { id, range ->
+                        def block = blocks.find { it.contains('modId="' + id + '"') }
+                        if (block == null || !block.contains('versionRange="' + range + '"'))
+                            throw new GradleException("QA loader dependency mismatch " + id + ": " + range)
+                    }
+                    mixins.each { n ->
+                        if (!text.contains('config="' + n + '"') && !(attrs.getValue("MixinConfigs") ?: "").contains(n))
+                            throw new GradleException("QA loader mixin unregistered: " + n)
+                    }
+                }
+                println("QA_ARTIFACT_METADATA_PASS " + f.name)
+            }
+        }
+    }
+}

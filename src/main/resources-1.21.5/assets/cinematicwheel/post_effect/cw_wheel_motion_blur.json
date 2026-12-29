@@ -1,0 +1,37 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:post/blit",
+      "fragment_shader": "cinematicwheel:post/cw_motion_blur",
+      "inputs": [
+        { "sampler_name": "In", "target": "minecraft:main" },
+        { "sampler_name": "MainDepth", "target": "minecraft:main", "use_depth_buffer": true }
+      ],
+      "output": "swap",
+      "uniforms": [
+        { "name": "CamBlurScale", "type": "float", "values": [0.0] },
+        { "name": "MaxCamBlurUv", "type": "float", "values": [0.11] },
+        { "name": "NearPlane", "type": "float", "values": [0.05] },
+        { "name": "FarPlane", "type": "float", "values": [192.0] },
+        { "name": "M00", "type": "float", "values": [1.0] }, { "name": "M01", "type": "float", "values": [0.0] }, { "name": "M03", "type": "float", "values": [0.0] },
+        { "name": "M10", "type": "float", "values": [0.0] }, { "name": "M11", "type": "float", "values": [1.0] }, { "name": "M13", "type": "float", "values": [0.0] },
+        { "name": "M20", "type": "float", "values": [0.0] }, { "name": "M21", "type": "float", "values": [0.0] }, { "name": "M23", "type": "float", "values": [0.0] },
+        { "name": "M30", "type": "float", "values": [0.0] }, { "name": "M31", "type": "float", "values": [0.0] }, { "name": "M33", "type": "float", "values": [1.0] }
+      ]
+    },
+    {
+      "vertex_shader": "minecraft:post/blit",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        { "sampler_name": "In", "target": "swap" }
+      ],
+      "uniforms": [
+        { "name": "ColorModulate", "type": "vec4", "values": [1.0, 1.0, 1.0, 1.0] }
+      ],
+      "output": "minecraft:main"
+    }
+  ]
+}

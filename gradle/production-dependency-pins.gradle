@@ -1,0 +1,27 @@
+// Exact effective NeoForm recompile graph used by the verified production builds.
+// Scope to the affected target and original dynamic request only; this does not
+// force a different Log4j runtime dependency or alter the mod's code.
+def tested = [
+    "1.20.4-neoforge": "2.19.0",
+    "1.20.6-neoforge": "2.22.1",
+    "1.21.3-neoforge": "2.22.1",
+    "1.21.4-neoforge": "2.24.1",
+    "1.21.5-neoforge": "2.24.1",
+    "1.21.8-neoforge": "2.24.1",
+    "1.21.10-neoforge": "2.24.1",
+    "1.21.11-neoforge": "2.25.2"
+]
+gradle.beforeProject { p ->
+    def selected = tested[p.name]
+    if (p.path == ":" + p.name && selected) {
+        p.configurations.configureEach { c ->
+            c.resolutionStrategy.eachDependency { d ->
+                if (d.requested.group == "org.apache.logging.log4j" && d.requested.version == "2.11.+" &&
+                        d.requested.name in ["log4j-api", "log4j-core"]) {
+                    d.useVersion(selected)
+                    d.because("exact original NeoForm effective recompile graph for " + p.name)
+                }
+            }
+        }
+    }
+}

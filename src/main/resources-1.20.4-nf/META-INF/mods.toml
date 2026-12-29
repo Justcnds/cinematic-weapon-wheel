@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[2,)"
+license="MIT"
+
+[[mods]]
+modId="cinematicwheel"
+version="${version}"
+displayName="Cinematic Weapon Wheel"
+authors="Justcnds"
+logoFile="assets/cinematicwheel/icon.png"
+description='''A cinematic 3D over-the-shoulder floating weapon & tool wheel with singleplayer bullet-time slow motion, background bokeh desaturation, and buttery-smooth scroll selection.'''
+
+[[mixins]]
+config="cinematicwheel.mixins.json"
+
+[[mixins]]
+config="cinematicwheel.client.mixins.json"
+
+[[dependencies.cinematicwheel]]
+modId="neoforge"
+type="required"
+versionRange="${neoforge_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.cinematicwheel]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_range}"
+ordering="NONE"
+side="BOTH"

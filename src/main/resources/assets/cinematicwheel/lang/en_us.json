@@ -1,0 +1,9 @@
+{
+	"key.cinematicwheel.open": "Open Weapon Wheel",
+	"key.cinematicwheel.tuner": "Open Wheel Live Tuner",
+	"category.cinematicwheel": "Cinematic Weapon Wheel",
+	"key.category.cinematicwheel.main": "Cinematic Weapon Wheel",
+	"key.categories.cinematicwheel": "Cinematic Weapon Wheel",
+	"cinematicwheel.hud.empty": "No tools or weapons found",
+	"cinematicwheel.hud.hint": "Scroll to select  •  Release %s to equip"
+}

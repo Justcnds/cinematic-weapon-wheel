@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="${forge_loader_range}"
+license="MIT"
+
+[[mods]]
+modId="cinematicwheel"
+version="${version}"
+displayName="Cinematic Weapon Wheel"
+authors="Justcnds"
+logoFile="assets/cinematicwheel/icon.png"
+description='''A cinematic 3D over-the-shoulder floating weapon & tool wheel with background bokeh desaturation and buttery-smooth scroll selection.'''
+
+[[dependencies.cinematicwheel]]
+modId="forge"
+mandatory=true
+versionRange="${forge_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.cinematicwheel]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_range}"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,190 @@
+{
+    "targets": {
+        "glow_mask": {},
+        "mip1": { "width": 960, "height": 540 },
+        "mip2": { "width": 480, "height": 270 },
+        "mip3": { "width": 240, "height": 135 },
+        "mip4": { "width": 120, "height": 68 },
+        "mip5": { "width": 60, "height": 34 },
+        "up4": { "width": 120, "height": 68 },
+        "up3": { "width": 240, "height": 135 },
+        "up2": { "width": 480, "height": 270 },
+        "up1": { "width": 960, "height": 540 },
+        "glow_out": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_mask",
+            "inputs": [
+                { "sampler_name": "In", "target": "minecraft:main" },
+                { "sampler_name": "MainDepth", "target": "minecraft:main", "use_depth_buffer": true }
+            ],
+            "output": "glow_mask",
+            "uniforms": {
+                "WeaponGlowData": [
+                    { "name": "GlowMeta", "type": "vec4", "value": [ 0.0, 1.0, 0.9, 0.7 ] },
+                    { "name": "CamMeta", "type": "vec4", "value": [ 0.05, 192.0, 1.777, 1.0 ] },
+                    { "name": "WPos0", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos1", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos2", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos3", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos4", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos5", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos6", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos7", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow0", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow1", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow2", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow3", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow4", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow5", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow6", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow7", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_downsample",
+            "inputs": [
+                { "sampler_name": "In", "target": "glow_mask", "bilinear": true }
+            ],
+            "output": "mip1"
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_downsample",
+            "inputs": [
+                { "sampler_name": "In", "target": "mip1", "bilinear": true }
+            ],
+            "output": "mip2"
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_downsample",
+            "inputs": [
+                { "sampler_name": "In", "target": "mip2", "bilinear": true }
+            ],
+            "output": "mip3"
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_downsample",
+            "inputs": [
+                { "sampler_name": "In", "target": "mip3", "bilinear": true }
+            ],
+            "output": "mip4"
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_downsample",
+            "inputs": [
+                { "sampler_name": "In", "target": "mip4", "bilinear": true }
+            ],
+            "output": "mip5"
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_upsample",
+            "inputs": [
+                { "sampler_name": "In", "target": "mip5", "bilinear": true },
+                { "sampler_name": "Prev", "target": "mip4", "bilinear": true }
+            ],
+            "output": "up4",
+            "uniforms": {
+                "UpsampleParams": [
+                    { "name": "Params", "type": "vec4", "value": [ 1.15, 0.68, 0.55, 0.0 ] }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_upsample",
+            "inputs": [
+                { "sampler_name": "In", "target": "up4", "bilinear": true },
+                { "sampler_name": "Prev", "target": "mip3", "bilinear": true }
+            ],
+            "output": "up3",
+            "uniforms": {
+                "UpsampleParams": [
+                    { "name": "Params", "type": "vec4", "value": [ 1.15, 0.66, 0.48, 0.0 ] }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_upsample",
+            "inputs": [
+                { "sampler_name": "In", "target": "up3", "bilinear": true },
+                { "sampler_name": "Prev", "target": "mip2", "bilinear": true }
+            ],
+            "output": "up2",
+            "uniforms": {
+                "UpsampleParams": [
+                    { "name": "Params", "type": "vec4", "value": [ 1.15, 0.64, 0.40, 0.0 ] }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_upsample",
+            "inputs": [
+                { "sampler_name": "In", "target": "up2", "bilinear": true },
+                { "sampler_name": "Prev", "target": "mip1", "bilinear": true }
+            ],
+            "output": "up1",
+            "uniforms": {
+                "UpsampleParams": [
+                    { "name": "Params", "type": "vec4", "value": [ 1.15, 0.62, 0.30, 0.0 ] }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "cinematicwheel:post/weapon_glow_composite",
+            "inputs": [
+                { "sampler_name": "In", "target": "minecraft:main" },
+                { "sampler_name": "MainDepth", "target": "minecraft:main", "use_depth_buffer": true },
+                { "sampler_name": "Mask", "target": "glow_mask" },
+                { "sampler_name": "Bloom", "target": "up1", "bilinear": true }
+            ],
+            "output": "glow_out",
+            "uniforms": {
+                "WeaponGlowData": [
+                    { "name": "GlowMeta", "type": "vec4", "value": [ 0.0, 1.0, 0.9, 0.7 ] },
+                    { "name": "CamMeta", "type": "vec4", "value": [ 0.05, 192.0, 1.777, 1.0 ] },
+                    { "name": "WPos0", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos1", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos2", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos3", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos4", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos5", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos6", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WPos7", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow0", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow1", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow2", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow3", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow4", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow5", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow6", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] },
+                    { "name": "WGlow7", "type": "vec4", "value": [ 0.0, 0.0, 0.0, 0.0 ] }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screentriangle",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                { "sampler_name": "In", "target": "glow_out" }
+            ],
+            "uniforms": {
+                "BlitConfig": [
+                    { "name": "ColorModulate", "type": "vec4", "value": [ 1.0, 1.0, 1.0, 1.0 ] }
+                ]
+            },
+            "output": "minecraft:main"
+        }
+    ]
+}

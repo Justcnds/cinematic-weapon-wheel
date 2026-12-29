@@ -1,0 +1,100 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+version = property('mod_version')
+group = property('maven_group')
+
+def targetMc = stonecutter.current.version
+def javaVer = Integer.parseInt(property('java_version'))
+apply from: rootProject.file("qa-client-mixins.gradle")
+def clientMixinValues = project.ext.qaClientMixinValues.call(targetMc, javaVer)
+if (stonecutter.eval(targetMc, "<=1.21.1")) {
+    sourceSets.main.java.srcDir(rootProject.file("src/main/java-legacy-terrain"))
+}
+def metadataValues = [version: project.version.toString(),
+        minecraft_range: "[" + project.property("minecraft_version").toString() + "]",
+        forge_range: "[" + project.property("forge_version").toString() + ",)",
+        forge_loader_range: "[" + project.property("forge_version").toString().tokenize(".")[0] + ",)"]
+
+base {
+    archivesName = "cinematicwheel-${project.version}+mc${targetMc}-forge"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVer)
+    }
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+legacyForge {
+    enable {
+        forgeVersion = "${targetMc}-${property('forge_version')}"
+        disableRecompilation = true
+    }
+    mods {
+        cinematicwheel {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'cinematicwheel.refmap.json'
+    config 'cinematicwheel.mixins.json'
+    config 'cinematicwheel.client.mixins.json'
+}
+
+apply from: rootProject.file("portable-compile-inputs.gradle")
+def irisCompileInput = project.ext.cwIrisCompileInput.call(javaVer)
+
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    compileOnly files(irisCompileInput)
+}
+
+sourceSets.main.resources.exclude("assets/cinematicwheel/post_effect/**", "assets/cinematicwheel/shaders/**")
+
+processResources {
+    inputs.properties metadataValues
+    inputs.properties clientMixinValues
+    exclude "fabric.mod.json"
+    exclude "META-INF/neoforge.mods.toml"
+    from(rootProject.file("src/main/resources-1.21.1"))
+    from(rootProject.file("src/main/resources-forge"))
+    filesMatching("META-INF/mods.toml") {
+        expand metadataValues
+    }
+    filesMatching(['cinematicwheel.mixins.json', 'cinematicwheel.client.mixins.json']) {
+        expand clientMixinValues
+        filter { line ->
+            line.replace('"required": true,', '"required": true, "refmap": "cinematicwheel.refmap.json",')
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVer
+}
+
+jar {
+    archiveFileName = "cinematicwheel-${project.version}+mc${project.property('minecraft_version')}-forge.jar"
+    manifest {
+        attributes('MixinConfigs': 'cinematicwheel.mixins.json,cinematicwheel.client.mixins.json')
+    }
+}
+
+tasks.register('stageProductionCandidate', Copy) {
+    dependsOn tasks.named('reobfJar')
+    from tasks.named('reobfJar').flatMap { it.archiveFile }
+    into rootProject.layout.buildDirectory.dir("release")
+    rename { "cinematicwheel-${project.version}+mc${project.property('minecraft_version')}-forge.jar" }
+}
+apply from: rootProject.file("qa-verify-artifact.gradle")
+project.ext.qaRegisterArtifactCheck.call("reobfJar", "forge", targetMc, javaVer, metadataValues)
+tasks.named('stageProductionCandidate') { dependsOn tasks.named('verifyReleaseArtifact') }
+tasks.named('build') { finalizedBy tasks.named('stageProductionCandidate') }

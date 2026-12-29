@@ -1,0 +1,1007 @@
+{
+  "actual_minecraft": "26.1",
+  "loader": "fabric",
+  "named_and_unobfuscated": true,
+  "actual_audio_fetched": 0,
+  "inputs": [
+    {
+      "file": "official-minecraft-26.1-client.jar",
+      "bytes": 38113398,
+      "sha256": "bc6194c61566b587f196090d730698f2191170f7580adb143e4ff839939d3840",
+      "source": "Mojang official client",
+      "aliases": [
+        "26.1.jar"
+      ]
+    },
+    {
+      "file": "lz4-java-1.10.1.jar",
+      "bytes": 910232,
+      "sha256": "a58a84c4271e50df4c96ed916ccb7e48a869f8ed9cdcda1ad5d3d4c33b0214a3",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "at/yawk/lz4/lz4-java/1.10.1/lz4-java-1.10.1.jar",
+      "coordinate": "at.yawk.lz4:lz4-java:1.10.1",
+      "official_sha1": "f541d7f910fe3d76f38f799c507c48cc81b12ecb"
+    },
+    {
+      "file": "azure-json-1.4.0.jar",
+      "bytes": 325945,
+      "sha256": "c50bc998cd1a6c689f8644b51c206217bf2da09d5b949e777490a60290cc3a0d",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/azure/azure-json/1.4.0/azure-json-1.4.0.jar",
+      "coordinate": "com.azure:azure-json:1.4.0",
+      "official_sha1": "fcc1d354dbc3e0300e5276b1bf124d0247799cd8"
+    },
+    {
+      "file": "oshi-core-6.9.0.jar",
+      "bytes": 1022125,
+      "sha256": "b29ba9bce041e6ea822203d5b5a692660c87551241510ebc76eedffe684844c7",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/github/oshi/oshi-core/6.9.0/oshi-core-6.9.0.jar",
+      "coordinate": "com.github.oshi:oshi-core:6.9.0",
+      "official_sha1": "03224870731860cfcd7744581a05b559e94291e7"
+    },
+    {
+      "file": "gson-2.13.2.jar",
+      "bytes": 289901,
+      "sha256": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/google/code/gson/gson/2.13.2/gson-2.13.2.jar",
+      "coordinate": "com.google.code.gson:gson:2.13.2",
+      "official_sha1": "48b8230771e573b54ce6e867a9001e75977fe78e"
+    },
+    {
+      "file": "failureaccess-1.0.3.jar",
+      "bytes": 10763,
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
+      "coordinate": "com.google.guava:failureaccess:1.0.3",
+      "official_sha1": "aeaffd00d57023a2c947393ed251f0354f0985fc"
+    },
+    {
+      "file": "guava-33.5.0-jre.jar",
+      "bytes": 3017283,
+      "sha256": "1e301f0c52ac248b0b14fdc3d12283c77252d4d6f48521d572e7d8c4c2cc4ac7",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/google/guava/guava/33.5.0-jre/guava-33.5.0-jre.jar",
+      "coordinate": "com.google.guava:guava:33.5.0-jre",
+      "official_sha1": "8699de25f2f979108d6c1b804a7ba38cda1116bc"
+    },
+    {
+      "file": "icu4j-77.1.jar",
+      "bytes": 14663227,
+      "sha256": "b3640b9f416a4411fd33c59abbeea8fd57d024c23e1819bf9673220a97499fe3",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/ibm/icu/icu4j/77.1/icu4j-77.1.jar",
+      "coordinate": "com.ibm.icu:icu4j:77.1",
+      "official_sha1": "38693cf0b1d7362a8b726af74dc06026a7c23809"
+    },
+    {
+      "file": "msal4j-1.23.1.jar",
+      "bytes": 392813,
+      "sha256": "414d4fe3c66c7bb1a741014f352e5f0a8329172703e7fbb0020d232a8c8385b1",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/microsoft/azure/msal4j/1.23.1/msal4j-1.23.1.jar",
+      "coordinate": "com.microsoft.azure:msal4j:1.23.1",
+      "official_sha1": "6c722b514873b24a4e1ce9c22dca36ea3c22bdbe"
+    },
+    {
+      "file": "authlib-7.0.63.jar",
+      "bytes": 115699,
+      "sha256": "44de93d9df077fa1d4829ada260efe9d126476b9b7abdfba30cfbb5db145cb2f",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/mojang/authlib/7.0.63/authlib-7.0.63.jar",
+      "coordinate": "com.mojang:authlib:7.0.63",
+      "official_sha1": "54895b4e25e8b9b4cbbbe25f24eccf2b71b1ac2b"
+    },
+    {
+      "file": "blocklist-1.0.10.jar",
+      "bytes": 964,
+      "sha256": "830bfd639c8db49236bbd8e45d3a2b8c96c56ff654a10118654958a6235d4c44",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar",
+      "coordinate": "com.mojang:blocklist:1.0.10",
+      "official_sha1": "5c685c5ffa94c4cd39496c7184c1d122e515ecef"
+    },
+    {
+      "file": "brigadier-1.3.10.jar",
+      "bytes": 80082,
+      "sha256": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar",
+      "coordinate": "com.mojang:brigadier:1.3.10",
+      "official_sha1": "d15b53a14cf20fdcaa98f731af5dda654452c010"
+    },
+    {
+      "file": "datafixerupper-9.0.19.jar",
+      "bytes": 731440,
+      "sha256": "9653a39cf5c4853cc98628d902dcb23ffeb2755122ecc563bde38c8f60c0b61e",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/mojang/datafixerupper/9.0.19/datafixerupper-9.0.19.jar",
+      "coordinate": "com.mojang:datafixerupper:9.0.19",
+      "official_sha1": "4e91f9712fa1e83231d1501625381b0210a977da"
+    },
+    {
+      "file": "jtracy-1.0.37.jar",
+      "bytes": 12876,
+      "sha256": "8bb68d0b65e8eceb92de2bd1d9e1443a8c9a9dd1b5818a5e54870b0f8253672a",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/mojang/jtracy/1.0.37/jtracy-1.0.37.jar",
+      "coordinate": "com.mojang:jtracy:1.0.37",
+      "official_sha1": "a3fb649b2e2b2288d2978f0b0bc3d83f62809d1e"
+    },
+    {
+      "file": "jtracy-1.0.37-natives-windows.jar",
+      "bytes": 46763,
+      "sha256": "219c2aab0f1453901df8cd39886659dc5159a9c1139264c14f06baebf49b9730",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/mojang/jtracy/1.0.37/jtracy-1.0.37-natives-windows.jar",
+      "coordinate": "com.mojang:jtracy:1.0.37:natives-windows",
+      "official_sha1": "6ff6d710fd4ffd470f2799653fab57e27fed0c9d"
+    },
+    {
+      "file": "logging-1.6.11.jar",
+      "bytes": 20706,
+      "sha256": "5d803eb7348a27468c6172daef2f0d77260dd63cde377ebfa73e36789ae8fcee",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/mojang/logging/1.6.11/logging-1.6.11.jar",
+      "coordinate": "com.mojang:logging:1.6.11",
+      "official_sha1": "0fd147240733010c158249d986323f9ef98977fe"
+    },
+    {
+      "file": "patchy-2.2.10.jar",
+      "bytes": 4439,
+      "sha256": "16d70e7968b45caffc81576268eb000f473fb60bf257182d3447dea8ec919d5a",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/mojang/patchy/2.2.10/patchy-2.2.10.jar",
+      "coordinate": "com.mojang:patchy:2.2.10",
+      "official_sha1": "da05971b07cbb379d002cf7eaec6a2048211fefc"
+    },
+    {
+      "file": "text2speech-1.18.11.jar",
+      "bytes": 13842,
+      "sha256": "587f08aa316ee4d6a9f39f77d3ba7d8a83425da53aa74938a1f034a4e3fc255f",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "com/mojang/text2speech/1.18.11/text2speech-1.18.11.jar",
+      "coordinate": "com.mojang:text2speech:1.18.11",
+      "official_sha1": "e853a12cdd6ba4f4836e8f4bf3b37844a13482b6"
+    },
+    {
+      "file": "commons-codec-1.19.0.jar",
+      "bytes": 374716,
+      "sha256": "5c3881e4f556855e9c532927ee0c9dfde94cc66760d5805c031a59887070af5f",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar",
+      "coordinate": "commons-codec:commons-codec:1.19.0",
+      "official_sha1": "8c0dbe3ae883fceda9b50a6c76e745e548073388"
+    },
+    {
+      "file": "commons-io-2.20.0.jar",
+      "bytes": 563971,
+      "sha256": "df90bba0fe3cb586b7f164e78fe8f8f4da3f2dd5c27fa645f888100ccc25dd72",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "commons-io/commons-io/2.20.0/commons-io-2.20.0.jar",
+      "coordinate": "commons-io:commons-io:2.20.0",
+      "official_sha1": "36f3474daec2849c149e877614e7f979b2082cd2"
+    },
+    {
+      "file": "netty-buffer-4.2.7.Final.jar",
+      "bytes": 373323,
+      "sha256": "b81613c8ed22b1cc39eccf2a28bd0c1d4561fb2e5e542061617ef4ce1d228bf5",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-buffer/4.2.7.Final/netty-buffer-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-buffer:4.2.7.Final",
+      "official_sha1": "5555ff561643bf2f8430fb57c24403c0efe15994"
+    },
+    {
+      "file": "netty-codec-base-4.2.7.Final.jar",
+      "bytes": 152980,
+      "sha256": "6360415b7c87160afcde5e7d4946c35539b9f043e8166c91a7fff95cc6067d9f",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-codec-base/4.2.7.Final/netty-codec-base-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-codec-base:4.2.7.Final",
+      "official_sha1": "915e381ebabcf115f1c7ff7032d55c48afb50210"
+    },
+    {
+      "file": "netty-codec-compression-4.2.7.Final.jar",
+      "bytes": 182886,
+      "sha256": "edd53ad34991804301a46571113d8ffb4d6f67e6d874674dafbb915724275cb3",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-codec-compression/4.2.7.Final/netty-codec-compression-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-codec-compression:4.2.7.Final",
+      "official_sha1": "572341bc1ca90fd9d6e47f1d2694aab5258566e9"
+    },
+    {
+      "file": "netty-codec-http-4.2.7.Final.jar",
+      "bytes": 683327,
+      "sha256": "2984dd38420a61c4dd68fcacc51ffc528eb46f73f7795cdafdb3a4d6fcb76862",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-codec-http/4.2.7.Final/netty-codec-http-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-codec-http:4.2.7.Final",
+      "official_sha1": "b734c108854099c421fd94d92d9f865e4d4da853"
+    },
+    {
+      "file": "netty-common-4.2.7.Final.jar",
+      "bytes": 789111,
+      "sha256": "2345bc0ed5843fa57aa49eba67529485c3a1d420fcf0429324c8220c7a80e9a6",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-common/4.2.7.Final/netty-common-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-common:4.2.7.Final",
+      "official_sha1": "11aa30df26af4fca3239ac1917f303a280f301e1"
+    },
+    {
+      "file": "netty-handler-4.2.7.Final.jar",
+      "bytes": 581349,
+      "sha256": "21d063409c12dbcec46d380c8856a0f7b6a5b68bb5f1d005eb065b4d64146cb3",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-handler/4.2.7.Final/netty-handler-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-handler:4.2.7.Final",
+      "official_sha1": "7ad8a1f851e2e6fe93cdd091871fda2b81c03b5b"
+    },
+    {
+      "file": "netty-resolver-4.2.7.Final.jar",
+      "bytes": 38454,
+      "sha256": "7e4d569867e6c08437fb21a220ea01c294b0e38f01149b683c895a1bcd928438",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-resolver/4.2.7.Final/netty-resolver-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-resolver:4.2.7.Final",
+      "official_sha1": "5f3e5ef8de03992cd4fb46960dc0085ec1a12a12"
+    },
+    {
+      "file": "netty-transport-classes-epoll-4.2.7.Final.jar",
+      "bytes": 156228,
+      "sha256": "4492948e6a7694398e5197cf15ed2e21d6662a739d010ae666fa276e7222853c",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-transport-classes-epoll/4.2.7.Final/netty-transport-classes-epoll-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-transport-classes-epoll:4.2.7.Final",
+      "official_sha1": "1075c09f48a78eef9d819fbfd9096b903fdd362a"
+    },
+    {
+      "file": "netty-transport-classes-kqueue-4.2.7.Final.jar",
+      "bytes": 117794,
+      "sha256": "a3eb1c94ae1a6be9e1d1ec52c3f5c510a75b04b8ef1ea86b7e77b3f1287ae3cc",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-transport-classes-kqueue/4.2.7.Final/netty-transport-classes-kqueue-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-transport-classes-kqueue:4.2.7.Final",
+      "official_sha1": "bdec7c23c75caabd848426d073c09568e8d5f94e"
+    },
+    {
+      "file": "netty-transport-native-unix-common-4.2.7.Final.jar",
+      "bytes": 46861,
+      "sha256": "736703b3f6d127e182f5be888b6e15732b0c08d6634e00725352a6a9d19974b2",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-transport-native-unix-common/4.2.7.Final/netty-transport-native-unix-common-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-transport-native-unix-common:4.2.7.Final",
+      "official_sha1": "89953f04259ea7502cffb313630dd51e00e60669"
+    },
+    {
+      "file": "netty-transport-4.2.7.Final.jar",
+      "bytes": 562559,
+      "sha256": "aadc6fb05c14fb789368ca3f854721549c72f6c0d81798bbccf9de1bb716892b",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "io/netty/netty-transport/4.2.7.Final/netty-transport-4.2.7.Final.jar",
+      "coordinate": "io.netty:netty-transport:4.2.7.Final",
+      "official_sha1": "83ea548981d0d8c4a98027cc1a6f9624f902e142"
+    },
+    {
+      "file": "fastutil-8.5.18.jar",
+      "bytes": 23965563,
+      "sha256": "9094ae67d01d0ad246f886f11ad557fc2e79c72cbf3feed83e1512a8ae90a74a",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "it/unimi/dsi/fastutil/8.5.18/fastutil-8.5.18.jar",
+      "coordinate": "it.unimi.dsi:fastutil:8.5.18",
+      "official_sha1": "a6cff377eecc19c2037bf31568a6d7106b50ba1f"
+    },
+    {
+      "file": "jna-platform-5.17.0.jar",
+      "bytes": 1378617,
+      "sha256": "b7e3d46c87bad2eb409b0e704916bcd81206168e357312dfddd0e253679cd9e0",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "net/java/dev/jna/jna-platform/5.17.0/jna-platform-5.17.0.jar",
+      "coordinate": "net.java.dev.jna:jna-platform:5.17.0",
+      "official_sha1": "a4934c44d25a9d8c2ddf4203affd20330cb3426f"
+    },
+    {
+      "file": "jna-5.17.0.jar",
+      "bytes": 2002589,
+      "sha256": "b3a9408e7c51e08ef0e3bfcc08f443f6ec0f6191ba8cd7c18d53d2b22e5bdbc0",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar",
+      "coordinate": "net.java.dev.jna:jna:5.17.0",
+      "official_sha1": "33d12735bef894440780fce64f9758d420c7bae2"
+    },
+    {
+      "file": "jopt-simple-5.0.4.jar",
+      "bytes": 78146,
+      "sha256": "df26cc58f235f477db07f753ba5a3ab243ebe5789d9f89ecf68dd62ea9a66c28",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar",
+      "coordinate": "net.sf.jopt-simple:jopt-simple:5.0.4",
+      "official_sha1": "4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c"
+    },
+    {
+      "file": "commons-compress-1.28.0.jar",
+      "bytes": 1117221,
+      "sha256": "e1522945218456f3649a39bc4afd70ce4bd466221519dba7d378f2141a4642ca",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar",
+      "coordinate": "org.apache.commons:commons-compress:1.28.0",
+      "official_sha1": "e482f2c7a88dac3c497e96aa420b6a769f59c8d7"
+    },
+    {
+      "file": "commons-lang3-3.19.0.jar",
+      "bytes": 709075,
+      "sha256": "32733ab4bc90b45b63eb72677d886961003fd4ed113e07b1028f9877cb2ac735",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/apache/commons/commons-lang3/3.19.0/commons-lang3-3.19.0.jar",
+      "coordinate": "org.apache.commons:commons-lang3:3.19.0",
+      "official_sha1": "d6524b169a6574cd253760c472d419b47bfd37e6"
+    },
+    {
+      "file": "log4j-api-2.25.2.jar",
+      "bytes": 349595,
+      "sha256": "9fd66c9fe0bea06fa9666c147989a46cafaa92b4a88753697d3945cc43338cbb",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/apache/logging/log4j/log4j-api/2.25.2/log4j-api-2.25.2.jar",
+      "coordinate": "org.apache.logging.log4j:log4j-api:2.25.2",
+      "official_sha1": "292c1a2b1702f1e1e3adb13e1c57e5bff60335ff"
+    },
+    {
+      "file": "log4j-core-2.25.2.jar",
+      "bytes": 2018265,
+      "sha256": "e50db7701430ff907981850ef527a41d51a53dd0017f53a0860afcbab8570277",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/apache/logging/log4j/log4j-core/2.25.2/log4j-core-2.25.2.jar",
+      "coordinate": "org.apache.logging.log4j:log4j-core:2.25.2",
+      "official_sha1": "d4d0ad2e51e03e531f784891fbfff1bae1e13a12"
+    },
+    {
+      "file": "log4j-slf4j2-impl-2.25.2.jar",
+      "bytes": 30232,
+      "sha256": "faffe8c867d59f813fb4bd1edf5354bfe86125811a7c9b305e5d225da8e7ea54",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/apache/logging/log4j/log4j-slf4j2-impl/2.25.2/log4j-slf4j2-impl-2.25.2.jar",
+      "coordinate": "org.apache.logging.log4j:log4j-slf4j2-impl:2.25.2",
+      "official_sha1": "5eec0c392661dee8a366baec17e8896900dd978f"
+    },
+    {
+      "file": "jorbis-0.0.17.jar",
+      "bytes": 99701,
+      "sha256": "e067f29a3701426b67ed973036949c6e58ca5bb53eef7240b2e71e286d252a9e",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/jcraft/jorbis/0.0.17/jorbis-0.0.17.jar",
+      "coordinate": "org.jcraft:jorbis:0.0.17",
+      "official_sha1": "8872d22b293e8f5d7d56ff92be966e6dc28ebdc6"
+    },
+    {
+      "file": "joml-1.10.8.jar",
+      "bytes": 778846,
+      "sha256": "bf19510145178df82cd3bd37edd514c13f411531ec5545299fd3abcbc98fe7c2",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/joml/joml/1.10.8/joml-1.10.8.jar",
+      "coordinate": "org.joml:joml:1.10.8",
+      "official_sha1": "fc0a71dad90a2cf41d82a76156a0e700af8e4f8d"
+    },
+    {
+      "file": "jspecify-1.0.0.jar",
+      "bytes": 3819,
+      "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+      "coordinate": "org.jspecify:jspecify:1.0.0",
+      "official_sha1": "7425a601c1c7ec76645a78d22b8c6a627edee507"
+    },
+    {
+      "file": "lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar",
+      "bytes": 465189,
+      "sha256": "a58281f0c3513615b0a5dbfc573a62aa2a29f9c66cdd8753e71c6d4f6281d773",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar",
+      "coordinate": "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3",
+      "official_sha1": "adc701da456af7e4efd08385e55428ce986739e8"
+    },
+    {
+      "file": "lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows.jar",
+      "bytes": 1190827,
+      "sha256": "fd96af6301a49d6421decf695f46d251db5e0ad452b7f3d832ae3adf1e903336",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows.jar",
+      "coordinate": "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows",
+      "official_sha1": "c9d78fd1df6e7ff7eff4db0126786755a6a19cd9"
+    },
+    {
+      "file": "lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-arm64.jar",
+      "bytes": 1043882,
+      "sha256": "61333b68d9384eb56fd9cc2f9f63132071eaf383e09e7f86572c5f6bf5bedebc",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-arm64.jar",
+      "coordinate": "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-arm64",
+      "official_sha1": "c97ff519f79011208e5fb8be9bed7743d3b6da51"
+    },
+    {
+      "file": "lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-x86.jar",
+      "bytes": 1000778,
+      "sha256": "5fe4d48a604721c022ff8d99876ebaaf7ce82b590ca4dc028ce53423adfc1454",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-windows-x86.jar",
+      "coordinate": "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86",
+      "official_sha1": "cae34fec6b4622218af1e3b14af90fef58df3013"
+    },
+    {
+      "file": "lwjgl-glfw-3.4.1.jar",
+      "bytes": 151893,
+      "sha256": "c2d93964f0a8b2a846708c7fb1b0a095e7d79dce8ea4c543969ffef508027190",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-glfw/3.4.1/lwjgl-glfw-3.4.1.jar",
+      "coordinate": "org.lwjgl:lwjgl-glfw:3.4.1",
+      "official_sha1": "a782b1ddd175c9107bf300fd92920579ea65e2a4"
+    },
+    {
+      "file": "lwjgl-glfw-3.4.1-natives-windows.jar",
+      "bytes": 173265,
+      "sha256": "20adab06c8f5bf1e3515a7e64db261cd83ca8131d674dc5f0af93b514deedac8",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-glfw/3.4.1/lwjgl-glfw-3.4.1-natives-windows.jar",
+      "coordinate": "org.lwjgl:lwjgl-glfw:3.4.1:natives-windows",
+      "official_sha1": "2eb4aa895ea190ba8cf4356f8cea24d3ebb40ea1"
+    },
+    {
+      "file": "lwjgl-glfw-3.4.1-natives-windows-arm64.jar",
+      "bytes": 153879,
+      "sha256": "a4ba37d3ed241371c8e83f71acbea81d690e0784b22086d98486ec02363250a6",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-glfw/3.4.1/lwjgl-glfw-3.4.1-natives-windows-arm64.jar",
+      "coordinate": "org.lwjgl:lwjgl-glfw:3.4.1:natives-windows-arm64",
+      "official_sha1": "196101d96d9b2aa73264a96ae1dc8944a1446cee"
+    },
+    {
+      "file": "lwjgl-glfw-3.4.1-natives-windows-x86.jar",
+      "bytes": 166065,
+      "sha256": "ca0270e9a6fb66f7877d5edcb1a7aa939d07a5bc1d781bfa7af38ffa47fe27ef",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-glfw/3.4.1/lwjgl-glfw-3.4.1-natives-windows-x86.jar",
+      "coordinate": "org.lwjgl:lwjgl-glfw:3.4.1:natives-windows-x86",
+      "official_sha1": "a48bbdd544f00c88f8906e9d09e3f31bc1c17fac"
+    },
+    {
+      "file": "lwjgl-jemalloc-3.4.1.jar",
+      "bytes": 47872,
+      "sha256": "184866f4dcb444666e9062f690c389d69e4a62dd7fd9e2bb13ab7bdf3d03bd1e",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-jemalloc/3.4.1/lwjgl-jemalloc-3.4.1.jar",
+      "coordinate": "org.lwjgl:lwjgl-jemalloc:3.4.1",
+      "official_sha1": "16b663092854fc6adfe0a941e61cae2bb2e437b6"
+    },
+    {
+      "file": "lwjgl-jemalloc-3.4.1-natives-windows.jar",
+      "bytes": 184339,
+      "sha256": "71785f161a015a1a8941a1a3ed7bb007570bb0ef7d95d8725f6acb0634ec577e",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-jemalloc/3.4.1/lwjgl-jemalloc-3.4.1-natives-windows.jar",
+      "coordinate": "org.lwjgl:lwjgl-jemalloc:3.4.1:natives-windows",
+      "official_sha1": "70db8048d1aca8a6365f46f9963b8d6cd77b9e94"
+    },
+    {
+      "file": "lwjgl-jemalloc-3.4.1-natives-windows-arm64.jar",
+      "bytes": 158939,
+      "sha256": "9da797a1957442e37b1eeba503a099a47c859cab17e0b3d222cfb03d0d3bfce9",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-jemalloc/3.4.1/lwjgl-jemalloc-3.4.1-natives-windows-arm64.jar",
+      "coordinate": "org.lwjgl:lwjgl-jemalloc:3.4.1:natives-windows-arm64",
+      "official_sha1": "662e0926dd990f679e1cfb31d710d22d175bdabc"
+    },
+    {
+      "file": "lwjgl-jemalloc-3.4.1-natives-windows-x86.jar",
+      "bytes": 151189,
+      "sha256": "710d97b446e88ca1ee5a1af8335f3c06b60cb49e29f2c9ce4c49bf1a49d4a4a1",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-jemalloc/3.4.1/lwjgl-jemalloc-3.4.1-natives-windows-x86.jar",
+      "coordinate": "org.lwjgl:lwjgl-jemalloc:3.4.1:natives-windows-x86",
+      "official_sha1": "d8cf69e1155df83260f9bbe01944fe91f8ca3955"
+    },
+    {
+      "file": "lwjgl-openal-3.4.1.jar",
+      "bytes": 153919,
+      "sha256": "824a68b6f22220feb45cdaf06ebd5496b96e38c50e2588fc3ea0e819f910cf28",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-openal/3.4.1/lwjgl-openal-3.4.1.jar",
+      "coordinate": "org.lwjgl:lwjgl-openal:3.4.1",
+      "official_sha1": "8508bd60589de0539aa465b78fcf838efd07ae9a"
+    },
+    {
+      "file": "lwjgl-openal-3.4.1-natives-windows.jar",
+      "bytes": 978825,
+      "sha256": "28d4065b9c6be68454eb4d7c0da665bd4bc7cc77d854c1f67afbd2f38ff730a3",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-openal/3.4.1/lwjgl-openal-3.4.1-natives-windows.jar",
+      "coordinate": "org.lwjgl:lwjgl-openal:3.4.1:natives-windows",
+      "official_sha1": "08e83fdfdf65c80c9877c6fb6cb645d239ed7638"
+    },
+    {
+      "file": "lwjgl-openal-3.4.1-natives-windows-arm64.jar",
+      "bytes": 885200,
+      "sha256": "738145e659b5cd6353d7caa99f53af190ec430e0343db723e91204d3e3fef63e",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-openal/3.4.1/lwjgl-openal-3.4.1-natives-windows-arm64.jar",
+      "coordinate": "org.lwjgl:lwjgl-openal:3.4.1:natives-windows-arm64",
+      "official_sha1": "4b996cc3321a807ee34e7ce53aba7fe529dc485a"
+    },
+    {
+      "file": "lwjgl-openal-3.4.1-natives-windows-x86.jar",
+      "bytes": 906799,
+      "sha256": "30bbb758865b104a9079703eb87862318341e3b1f0c504e369f97e4ff7f675fd",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-openal/3.4.1/lwjgl-openal-3.4.1-natives-windows-x86.jar",
+      "coordinate": "org.lwjgl:lwjgl-openal:3.4.1:natives-windows-x86",
+      "official_sha1": "9e4bab87e9b89876fa77ea3c19e1b45334b97c10"
+    },
+    {
+      "file": "lwjgl-opengl-3.4.1.jar",
+      "bytes": 937660,
+      "sha256": "a76b8fd9ff7428ae5e0f01b8f91a4e44debba87285048e965757742093418702",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-opengl/3.4.1/lwjgl-opengl-3.4.1.jar",
+      "coordinate": "org.lwjgl:lwjgl-opengl:3.4.1",
+      "official_sha1": "830412cab823c029cda6b9729f9d2ed36cf79959"
+    },
+    {
+      "file": "lwjgl-opengl-3.4.1-natives-windows.jar",
+      "bytes": 97635,
+      "sha256": "e174a206709a91c89a840b5d935831bdb386f435ed224e570a0f15b063b4d9b4",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-opengl/3.4.1/lwjgl-opengl-3.4.1-natives-windows.jar",
+      "coordinate": "org.lwjgl:lwjgl-opengl:3.4.1:natives-windows",
+      "official_sha1": "617f37ef4e2ffb727bd5e74333e8073ef43ca1ec"
+    },
+    {
+      "file": "lwjgl-opengl-3.4.1-natives-windows-arm64.jar",
+      "bytes": 84348,
+      "sha256": "976d4a24cceebfcf84ec3ba06ba2ab23aa077e4cd25f0aedb74d3b1828534b41",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-opengl/3.4.1/lwjgl-opengl-3.4.1-natives-windows-arm64.jar",
+      "coordinate": "org.lwjgl:lwjgl-opengl:3.4.1:natives-windows-arm64",
+      "official_sha1": "4b6a9c5d7d5325312b740d9886087b7292b43bf9"
+    },
+    {
+      "file": "lwjgl-opengl-3.4.1-natives-windows-x86.jar",
+      "bytes": 89816,
+      "sha256": "7f5b16207a9fc292ccf113f94b2b49bd5a4582b1b8a001498e6a2b4a2eddb0cb",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-opengl/3.4.1/lwjgl-opengl-3.4.1-natives-windows-x86.jar",
+      "coordinate": "org.lwjgl:lwjgl-opengl:3.4.1:natives-windows-x86",
+      "official_sha1": "cfd47352b758a0c9f7046de467b103182ec77eb1"
+    },
+    {
+      "file": "lwjgl-stb-3.4.1.jar",
+      "bytes": 142927,
+      "sha256": "3d77b0a242b8a52788934356560191db910ed242ab23c521d55f030b4e867970",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-stb/3.4.1/lwjgl-stb-3.4.1.jar",
+      "coordinate": "org.lwjgl:lwjgl-stb:3.4.1",
+      "official_sha1": "f077c3dafc31924fbe8acb0b913f08977ba27f8e"
+    },
+    {
+      "file": "lwjgl-stb-3.4.1-natives-windows.jar",
+      "bytes": 293099,
+      "sha256": "f782d33034d90967e92d45633f4a5c11658802f083507d2323f78aede8752b04",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-stb/3.4.1/lwjgl-stb-3.4.1-natives-windows.jar",
+      "coordinate": "org.lwjgl:lwjgl-stb:3.4.1:natives-windows",
+      "official_sha1": "b4e13ece83c228ecf57354639d8555076a989d74"
+    },
+    {
+      "file": "lwjgl-stb-3.4.1-natives-windows-arm64.jar",
+      "bytes": 241125,
+      "sha256": "7e67e1d44580a212f59b46d9160e3a6671826d4ea612eb706a32a090a926a122",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-stb/3.4.1/lwjgl-stb-3.4.1-natives-windows-arm64.jar",
+      "coordinate": "org.lwjgl:lwjgl-stb:3.4.1:natives-windows-arm64",
+      "official_sha1": "7f4c39b3d56c7bae4900ee6e59d8f75432bdb18f"
+    },
+    {
+      "file": "lwjgl-stb-3.4.1-natives-windows-x86.jar",
+      "bytes": 254284,
+      "sha256": "f24ea6265ff1a6996ca568fdc8f7ee3f10b34b71f16b30a91a01933465ced66b",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-stb/3.4.1/lwjgl-stb-3.4.1-natives-windows-x86.jar",
+      "coordinate": "org.lwjgl:lwjgl-stb:3.4.1:natives-windows-x86",
+      "official_sha1": "e091cd3b25ab7db88f0e34a0d2797dc396a528fa"
+    },
+    {
+      "file": "lwjgl-tinyfd-3.4.1.jar",
+      "bytes": 15931,
+      "sha256": "3ffad01103b6cbc8c12c7156691fd87a96f063600a5ff5c9087d321c6736963a",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-tinyfd/3.4.1/lwjgl-tinyfd-3.4.1.jar",
+      "coordinate": "org.lwjgl:lwjgl-tinyfd:3.4.1",
+      "official_sha1": "562697d40dbd2ed0424bf24dcf65d51170f81adf"
+    },
+    {
+      "file": "lwjgl-tinyfd-3.4.1-natives-windows.jar",
+      "bytes": 131192,
+      "sha256": "1d459b70aa8b23d3a4f800e6eee5441792751112980df8f6c08572e7d21f15b6",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-tinyfd/3.4.1/lwjgl-tinyfd-3.4.1-natives-windows.jar",
+      "coordinate": "org.lwjgl:lwjgl-tinyfd:3.4.1:natives-windows",
+      "official_sha1": "bdd8c03151cc94460247986f843d134ae8f9406a"
+    },
+    {
+      "file": "lwjgl-tinyfd-3.4.1-natives-windows-arm64.jar",
+      "bytes": 114061,
+      "sha256": "8a08098521d0e3db27eb936f9d1352b48e795caf629f458d83cc7fa9a5528749",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-tinyfd/3.4.1/lwjgl-tinyfd-3.4.1-natives-windows-arm64.jar",
+      "coordinate": "org.lwjgl:lwjgl-tinyfd:3.4.1:natives-windows-arm64",
+      "official_sha1": "9c93b8211856bfe682f3225ccac811e74243f98e"
+    },
+    {
+      "file": "lwjgl-tinyfd-3.4.1-natives-windows-x86.jar",
+      "bytes": 113387,
+      "sha256": "bf801c166340aafab8ddfbf005111edff9b25dfa6fb3ef1728945e6e40a01fe1",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl-tinyfd/3.4.1/lwjgl-tinyfd-3.4.1-natives-windows-x86.jar",
+      "coordinate": "org.lwjgl:lwjgl-tinyfd:3.4.1:natives-windows-x86",
+      "official_sha1": "f585da74a17695ba38351697712c03784ee1348b"
+    },
+    {
+      "file": "lwjgl-3.4.1.jar",
+      "bytes": 1157957,
+      "sha256": "9b1c3a3a078c2377219ecb8a2662730b3dece07c10592cf1d12f957286037b69",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl/3.4.1/lwjgl-3.4.1.jar",
+      "coordinate": "org.lwjgl:lwjgl:3.4.1",
+      "official_sha1": "6105690714874b995aa7812e4f7732a21109276c"
+    },
+    {
+      "file": "lwjgl-3.4.1-natives-windows.jar",
+      "bytes": 176521,
+      "sha256": "21872776b9be0a93c746d6f28797c12ac47a75e0f0188e5a4fad0c20c9a6a07e",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl/3.4.1/lwjgl-3.4.1-natives-windows.jar",
+      "coordinate": "org.lwjgl:lwjgl:3.4.1:natives-windows",
+      "official_sha1": "96a217f0428ab73487f114a54179a4f41e851a04"
+    },
+    {
+      "file": "lwjgl-3.4.1-natives-windows-arm64.jar",
+      "bytes": 147895,
+      "sha256": "87cbeacc58dc4a77d7f6eb9929424a34cf34c3e09e4ad8344cdc4e9898366a40",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl/3.4.1/lwjgl-3.4.1-natives-windows-arm64.jar",
+      "coordinate": "org.lwjgl:lwjgl:3.4.1:natives-windows-arm64",
+      "official_sha1": "d1d3a7052da47ccde2a5fdf3a1bd45d801c3157c"
+    },
+    {
+      "file": "lwjgl-3.4.1-natives-windows-x86.jar",
+      "bytes": 149548,
+      "sha256": "04238aa47ddde7789a44a1b9bfe2b88d80b900c1130a6ed9cc7b82a8ababf06d",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/lwjgl/lwjgl/3.4.1/lwjgl-3.4.1-natives-windows-x86.jar",
+      "coordinate": "org.lwjgl:lwjgl:3.4.1:natives-windows-x86",
+      "official_sha1": "65de43bd52507e108a58247c0da57a50ce3ee6f6"
+    },
+    {
+      "file": "slf4j-api-2.0.17.jar",
+      "bytes": 69908,
+      "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+      "coordinate": "org.slf4j:slf4j-api:2.0.17",
+      "official_sha1": "d9e58ac9c7779ba3bf8142aff6c830617a7fe60f"
+    },
+    {
+      "file": "asm-9.10.1.jar",
+      "bytes": 126151,
+      "sha256": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
+      "coordinate": "org.ow2.asm:asm:9.10.1"
+    },
+    {
+      "file": "asm-analysis-9.10.1.jar",
+      "bytes": 35140,
+      "sha256": "dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar",
+      "coordinate": "org.ow2.asm:asm-analysis:9.10.1"
+    },
+    {
+      "file": "asm-commons-9.10.1.jar",
+      "bytes": 74840,
+      "sha256": "6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar",
+      "coordinate": "org.ow2.asm:asm-commons:9.10.1"
+    },
+    {
+      "file": "asm-tree-9.10.1.jar",
+      "bytes": 51958,
+      "sha256": "3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar",
+      "coordinate": "org.ow2.asm:asm-tree:9.10.1"
+    },
+    {
+      "file": "asm-util-9.10.1.jar",
+      "bytes": 95628,
+      "sha256": "1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar",
+      "coordinate": "org.ow2.asm:asm-util:9.10.1"
+    },
+    {
+      "file": "sponge-mixin-0.17.5+mixin.0.8.7.jar",
+      "bytes": 1551593,
+      "sha256": "03f0065023bfc3045d71bfb99872451d9ad5a0800a5a0dac34ab8c7d5c134f5d",
+      "source": "Mojang/Fabric declared runtime library",
+      "maven_path": "net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
+      "coordinate": "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7"
+    },
+    {
+      "file": "fabric-loader-0.20.1.jar",
+      "bytes": 1988880,
+      "sha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+      "source": "Fabric Loader official Maven artifact",
+      "coordinate": "net.fabricmc:fabric-loader:0.20.1"
+    },
+    {
+      "file": "fabric-api-base-2.0.3+ece0632347.jar",
+      "bytes": 29033,
+      "sha256": "f157584798d315166ffe77797157afb3588ff99471ab005d55fa590da4380038",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-api-lookup-api-v1-2.0.10+d5a053b647.jar",
+      "bytes": 47780,
+      "sha256": "8020502fddfe1207b0bfe12ff33463ad32101ba199c0f36e2c7eab3d7ca84b8d",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-biome-api-v1-18.0.4+35c80edc47.jar",
+      "bytes": 76339,
+      "sha256": "ddb8634e4036e7168dc7624af08c4e6a1827f345bea587a1bb4a8100e7870cc3",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-block-api-v1-3.0.2+ec56b60147.jar",
+      "bytes": 16789,
+      "sha256": "9078845f7cfa981b414dbc9d9714c854d48b24f1440354207baf87854f9b19bd",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-block-getter-api-v2-2.0.6+ec56b60147.jar",
+      "bytes": 19740,
+      "sha256": "666edce121607f004400c9c5b86463627b8ac0251e49f0bdecc089821431d6e3",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-command-api-v2-3.0.5+e2bdee7847.jar",
+      "bytes": 32890,
+      "sha256": "2c379f1c12217d44c231794cfbe0660455822eb0a0761433c407d2de82a9b59f",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-content-registries-v0-11.0.12+d871b99e47.jar",
+      "bytes": 63293,
+      "sha256": "9bbdbf1fcfe0044094ec3debe1333dfe973209ca4116ed1ab2120b35e0504fc5",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-convention-tags-v2-4.3.2+c37e6e5f47.jar",
+      "bytes": 250538,
+      "sha256": "ae5a05fa096f248ec8240a937200484cb795cfd6b50d34cb98c4309826f7a343",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-crash-report-info-v1-1.0.3+9f78a5a847.jar",
+      "bytes": 15226,
+      "sha256": "4b975cacb98b54dd8ccf2c0c36aae9bc6aba17e3687ca5ca79e6894f5de63d04",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-creative-tab-api-v1-5.0.10+d871b99e47.jar",
+      "bytes": 51757,
+      "sha256": "a23dda4e9bbd31b2c6c43a479709219c0f32fd823d200d401e1e05c2daec4e3d",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-data-attachment-api-v1-2.2.3+d602a89647.jar",
+      "bytes": 110840,
+      "sha256": "04af8d848d7ff968b9d9a0c6b005870b6fe7e97e2095f9d17d7dcd3ddcc10cdf",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-data-generation-api-v1-24.0.17+35c80edc47.jar",
+      "bytes": 142577,
+      "sha256": "8ffd9a3ec8edb43784f3cc548b71b4ba84e9e26d7c393c3e7b465cdb0617aa11",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-debug-api-v1-1.0.1+c792624d47.jar",
+      "bytes": 26955,
+      "sha256": "b27bbd888491514cd74dbfc3d8decdd69a2683b96e61cb8aa167387d674a7cad",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-dimensions-v1-5.1.4+9cbf5da547.jar",
+      "bytes": 25816,
+      "sha256": "6796a977efc542594e43b26a074852c853f1e5476686253251cdfa7b0c5d5b87",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-entity-events-v1-5.0.2+e2bdee7847.jar",
+      "bytes": 72414,
+      "sha256": "4ffb1a3b88d09f4d50da381858e79246e386e60ac35cf682dac03b2fd39cfe81",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-events-interaction-v0-5.1.10+c82f046147.jar",
+      "bytes": 60166,
+      "sha256": "73f43d68ac063aee3a1e34a658b1ce722a0dbaea571185f753d1f244589f5066",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-game-rule-api-v1-4.0.5+d871b99e47.jar",
+      "bytes": 50845,
+      "sha256": "bcd1536207d7cf79002b88a256d622f5fb4eb4458dd5b3575b224cfde6fb6b88",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-item-api-v1-14.1.0+9833182c47.jar",
+      "bytes": 67839,
+      "sha256": "78b2cc9105f7b6777f82accc7a5d7f24fde36408c1735f25e67fadae2bcacef3",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-key-mapping-api-v1-2.0.4+e2bdee7847.jar",
+      "bytes": 16014,
+      "sha256": "4eae0844a132f227c9422152ae7f72ba10f10ef7a5f17136efd3045e67ae02b3",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-lifecycle-events-v1-4.0.6+a9b9c17647.jar",
+      "bytes": 89215,
+      "sha256": "f0efef522d3df185c432a077180018fa2f9d5a8fe611adef64c1a19ae520c11c",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-loot-api-v3-3.0.11+00a1fba647.jar",
+      "bytes": 32685,
+      "sha256": "920d43a017c83be9059215e9e30953a65e3ba407cfb699a9b76f8d2bac8720bc",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-menu-api-v1-2.0.12+d871b99e47.jar",
+      "bytes": 23751,
+      "sha256": "c191b15ee8cc58aef5952cb2282362fc4cc43f80ae0bbd550b1f39a3b662a424",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-message-api-v1-7.0.5+dae8ce3e47.jar",
+      "bytes": 39730,
+      "sha256": "05fd2d19a27c984da023179e8f68d22d45bf44ab36f3739158d691f612824882",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-model-loading-api-v1-8.0.1+c7e428fd47.jar",
+      "bytes": 87612,
+      "sha256": "9524f03338ce8c03f59f4b0a2f8984e9088c27c0a661d46aef6d9b35f3c6f31f",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-networking-api-v1-6.3.0+50a808ce47.jar",
+      "bytes": 224563,
+      "sha256": "7a2ebab66468f17f3f2fed1fbbde47b446c02604ba538885b8373334ee3641fc",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-object-builder-api-v1-23.0.13+b61fef4347.jar",
+      "bytes": 65290,
+      "sha256": "c4c6eb5406fcdba35ee88924c4fb0bff38e41a55eb8ea39cb7c8b73ac766eb21",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-particles-v1-5.0.14+b61fef4347.jar",
+      "bytes": 51433,
+      "sha256": "785fa9761259e5d66cef4c661642f1f20b2c91853cb973aad76d8775b83cd83d",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-recipe-api-v1-9.0.13+be4b75ae47.jar",
+      "bytes": 92732,
+      "sha256": "2bc1a947bc180071dd6406ae59e01e63bd340b4f9d7b04fff9904324a0e49070",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-registry-sync-v0-7.0.12+b61fef4347.jar",
+      "bytes": 117684,
+      "sha256": "41ac853736ed338b1e258f635cc0478731b2eb3d2d6d2c340a561290f0e31893",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-renderer-api-v1-12.0.0+51b152e147.jar",
+      "bytes": 115561,
+      "sha256": "542caf441e33388ad6ff956b721ad51d37ea59628cf0107174fd453260ad2e70",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-renderer-indigo-8.0.0+51b152e147.jar",
+      "bytes": 84136,
+      "sha256": "5f688a0f2f88cb9111745c399346baa4a21ea150a9ce7e7be93fd948cc58c8d1",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-rendering-fluids-v1-6.0.1+d871b99e47.jar",
+      "bytes": 22063,
+      "sha256": "19588cd6b6cb73c85e0bce652863906780d226845a08e6273ed634349ddb276e",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-rendering-v1-23.0.4+c7e428fd47.jar",
+      "bytes": 179251,
+      "sha256": "0bfcd52e520d6e8a34200264298be847b553d8a4c90193c7af677ee6ee7cf5aa",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-resource-conditions-api-v1-6.0.5+00a1fba647.jar",
+      "bytes": 54204,
+      "sha256": "05980eae34c882994fc5780a9a2c11bafcc78f05a7e7be7aaddb4c9537626217",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-resource-loader-v0-3.3.16+4fc5413f47.jar",
+      "bytes": 17843,
+      "sha256": "d8d2b1f10d51e363ebcce4a354fbc4168dad5634354971e87128cc444686d061",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-resource-loader-v1-2.0.9+d871b99e47.jar",
+      "bytes": 133179,
+      "sha256": "b28fc0f182d292cc48cab2d233536253ecf7acefa96de0373827b5feea92a34f",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-screen-api-v1-5.0.1+d871b99e47.jar",
+      "bytes": 52456,
+      "sha256": "a8879340b0fcece39095cfa5206b8dcc200be274955185dbdaf421aaebdbf25f",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-serialization-api-v1-2.0.3+11a26f3147.jar",
+      "bytes": 19274,
+      "sha256": "8360a355cff4a2a7d6778039d895daf069e0c74fabafe67399d1fe5b4e6b9c70",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-sound-api-v1-2.0.4+11a26f3147.jar",
+      "bytes": 14614,
+      "sha256": "a8a1eadf3be206cb55e301ff1a1e3895b713f3e75290c25c1e4c82162a905912",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-tag-api-v1-2.0.9+11a26f3147.jar",
+      "bytes": 37691,
+      "sha256": "44ab8669d6104e410e7750ff328954d68060573299eaedaec79369796d8a623e",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-transfer-api-v1-8.0.2+d871b99e47.jar",
+      "bytes": 191907,
+      "sha256": "473c118e61700e9fa303a867a3801669463d8c8469eef10753b05283c057612f",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "fabric-transitive-access-wideners-v1-8.0.11+d871b99e47.jar",
+      "bytes": 11172,
+      "sha256": "9645b2edf0f9d8bb4e72e3edd7f1e83b8c23caeb222b30030d8f3f3b7dacba0a",
+      "source": "Fabric API official aggregate nested JAR"
+    },
+    {
+      "file": "iris-fabric-1.12.4-mc26.4.jar",
+      "bytes": 3346045,
+      "sha256": "e9110a5cff5a9529d022bf94e36a9fdcb531fea31d7c647147a480ed40eebc45",
+      "source": "Iris official release (compile only)"
+    }
+  ],
+  "fabric_loader_version": "0.20.1",
+  "fabric_api_version": "0.145.1+26.1"
+}

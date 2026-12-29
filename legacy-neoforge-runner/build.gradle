@@ -1,0 +1,105 @@
+import groovy.json.JsonSlurper
+
+// The legacy plugin is deliberately isolated from the Gradle 9 / MDG classpath.
+// This directory is a build backend ONLY; the source tree arrives from Stonecutter.
+plugins {
+    id 'java-library'
+    id 'net.neoforged.gradle.userdev' version '7.0.116'
+}
+def targetMc = property('minecraft_version').toString()
+def nf = property('neoforge_version').toString()
+def javaVer = Integer.parseInt(property('java_version').toString())
+if (targetMc != '1.20.2' || nf != '20.2.93' || javaVer != 17)
+    throw new GradleException('Wrong legacy NeoForge target/toolchain')
+if (JavaVersion.current() != JavaVersion.VERSION_17)
+    throw new GradleException('Legacy backend must run under the explicitly selected Java 17 JDK')
+version = property('mod_version')
+group = property('maven_group')
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(javaVer)
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+// Explicit cache-only mode reuses the *actual compiled, named* NeoGradle/NeoForm
+// dependency produced previously by the exact old 20.2.93 userdev toolchain.
+// No fake version matrix, stub classes or fallback to the old mod source.
+// The ordinary userdev dependency remains available for an explicitly approved
+// fresh NeoForm generation on a suitable machine.
+def cachedManifest = System.getenv('CW_QA_LEGACY_CACHE_MANIFEST')
+def cachedFiles = []
+def hashFile = { File f ->
+    def md = java.security.MessageDigest.getInstance('SHA-256')
+    f.withInputStream { input ->
+        byte[] buf = new byte[1024 * 1024]
+        for (int n = input.read(buf); n > 0; n = input.read(buf)) md.update(buf, 0, n)
+    }
+    java.util.HexFormat.of().formatHex(md.digest())
+}
+def iris = file(System.getenv('CW_QA_IRIS_JAR') ?: '__missing_compile_only_iris__.jar').canonicalFile
+if (!iris.isFile()) throw new GradleException('Approved CW_QA_IRIS_JAR compile-only dependency required')
+if (cachedManifest) {
+    def m = file(cachedManifest).canonicalFile
+    def isolatedHome = new File(System.getenv('GRADLE_USER_HOME')).canonicalFile.toPath()
+    if (!m.toPath().startsWith(isolatedHome) || !m.isFile())
+        throw new GradleException('Verified cache manifest outside isolated legacy Gradle home')
+    def receipt = new JsonSlurper().parse(m)
+    if (receipt.kind != 'actual_existing_complete_NeoGradle_20.2.93_NeoForm_named_compiled_dependency_cache_input' ||
+        receipt.minecraft != targetMc || receipt.neoforge != nf || receipt.neoform != '1.20.2-20231019.002635' ||
+        receipt.neogradle_userdev != '7.0.116' || receipt.gradle != '8.10.2' || receipt.java != javaVer ||
+        receipt.actual_cached_named_classes_byte_identical_to_recompiled_class_directory != 8681 ||
+        receipt.actual_cached_named_jar_CRC_pass != true || receipt.source_old_port_three_cached_named_jars_identical != true ||
+        receipt.source_old_port_named_jar_sha256 != 'a5bb90b6d2e8bf9fd64ac2f2323ee9cc44f85e57e7e48fd7535e96250fe8d834')
+        throw new GradleException('Wrong actual cached NeoForm provenance')
+    cachedFiles = receipt.compile_files.collect { row ->
+        def f = file(row.path).canonicalFile
+        if (!f.toPath().startsWith(isolatedHome) || !f.isFile() || f.length() != row.bytes || hashFile(f) != row.sha256)
+            throw new GradleException('Verified legacy compile classpath input drift: ' + row.coordinate)
+        f
+    }
+    if (cachedFiles.size() < 100 || cachedFiles.toSet().size() != cachedFiles.size() ||
+        !receipt.compile_files.any { it.role == 'actual_cached_NeoGradle_named_game_and_NeoForge_classes' &&
+            it.sha256 == receipt.source_old_port_named_jar_sha256 } ||
+        iris.path != file(receipt.iris_compile_only.path).canonicalFile.path || hashFile(iris) != receipt.iris_compile_only.sha256)
+        throw new GradleException('Verified exact cached classpath or Iris provenance incomplete')
+    println('QA_LEGACY_ACTUAL_NEOFORM_CACHE_INPUTS_VERIFIED ' + cachedFiles.size())
+}
+dependencies {
+    if (cachedManifest) implementation files(cachedFiles)
+    else implementation "net.neoforged:neoforge:${nf}"
+    // The existing shared optional Iris compatibility classes import Iris types,
+    // so a known compatible, approved compile-only JAR is necessary to build them.
+    compileOnly files(iris)
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVer
+    options.fork = true
+    options.forkOptions.memoryMaximumSize = '512m'
+    options.forkOptions.jvmArgs = ['-XX:ActiveProcessorCount=2','-XX:MaxMetaspaceSize=256m']
+}
+if (cachedManifest) tasks.named('compileJava') {
+    doFirst {
+        def expected = (cachedFiles + [iris]).collect { it.canonicalFile }.toSet()
+        def actual = classpath.files.collect { it.canonicalFile }.toSet()
+        if (actual != expected)
+            throw new GradleException('Unexpected actual legacy cached compileClasspath difference: missing=' + (expected - actual) + ', additional=' + (actual - expected))
+        println('QA_LEGACY_ACTUAL_COMPILE_CLASSPATH_PASS ' + actual.size())
+    }
+}
+
+jar {
+    archiveFileName = "cinematicwheel-${project.version}+mc${project.property('minecraft_version')}-neoforge.jar"
+    manifest {
+        attributes('Stonecutter-Node-Project': '1.20.2-neoforge',
+            'MixinConfigs': 'cinematicwheel.mixins.json,cinematicwheel.client.mixins.json')
+    }
+}
+// The parent copies the actual shared V7 guard and authoritative expected names.
+project.ext.qaExpectedClientMixins = new JsonSlurper().parse(file('expected-client-mixins.json'))
+// Exact old target has no common injected mixins.
+project.ext.qaExpectedCommonMixins = [].asImmutable()
+apply from: file('qa-verify-artifact.gradle')
+project.ext.qaRegisterArtifactCheck.call('jar', 'neoforge', targetMc, javaVer,
+    [minecraft_range: property('legacy_minecraft_range').toString(),
+     neoforge_range: property('legacy_neoforge_range').toString()])
+tasks.named('build') { dependsOn tasks.named('verifyReleaseArtifact') }

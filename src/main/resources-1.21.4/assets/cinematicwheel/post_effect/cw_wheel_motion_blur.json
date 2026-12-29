@@ -1,0 +1,32 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "program": "cinematicwheel:post/cw_motion_blur",
+      "inputs": [
+        { "sampler_name": "In", "target": "minecraft:main" },
+        { "sampler_name": "MainDepth", "target": "minecraft:main", "use_depth_buffer": true }
+      ],
+      "output": "swap",
+      "uniforms": [
+        { "name": "CamBlurScale", "values": [0.0] },
+        { "name": "MaxCamBlurUv", "values": [0.11] },
+        { "name": "NearPlane", "values": [0.05] },
+        { "name": "FarPlane", "values": [192.0] },
+        { "name": "M00", "values": [1.0] }, { "name": "M01", "values": [0.0] }, { "name": "M03", "values": [0.0] },
+        { "name": "M10", "values": [0.0] }, { "name": "M11", "values": [1.0] }, { "name": "M13", "values": [0.0] },
+        { "name": "M20", "values": [0.0] }, { "name": "M21", "values": [0.0] }, { "name": "M23", "values": [0.0] },
+        { "name": "M30", "values": [0.0] }, { "name": "M31", "values": [0.0] }, { "name": "M33", "values": [1.0] }
+      ]
+    },
+    {
+      "program": "minecraft:post/blit",
+      "inputs": [
+        { "sampler_name": "In", "target": "swap" }
+      ],
+      "output": "minecraft:main"
+    }
+  ]
+}

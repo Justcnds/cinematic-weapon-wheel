@@ -1,0 +1,98 @@
+{
+    "targets": {
+        "coc_color": {},
+        "bokeh": {},
+        "bokeh_smooth": {},
+        "final_out": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "cinematicwheel:post/dof_coc",
+            "inputs": [
+                { "sampler_name": "In", "target": "minecraft:main" },
+                { "sampler_name": "MainDepth", "target": "minecraft:main", "use_depth_buffer": true }
+            ],
+            "output": "coc_color",
+            "uniforms": {
+                "DofConfig": [
+                    { "name": "NearPlane", "type": "float", "value": 0.05 },
+                    { "name": "FarPlane", "type": "float", "value": 192.0 },
+                    { "name": "FocusDist", "type": "float", "value": 1.55 },
+                    { "name": "FocalRange", "type": "float", "value": 0.95 },
+                    { "name": "MaxBokehPx", "type": "float", "value": 18.0 },
+                    { "name": "DimStrength", "type": "float", "value": 0.60 },
+                    { "name": "BlendAmount", "type": "float", "value": 1.00 },
+                    { "name": "Padding", "type": "float", "value": 0.0 }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "cinematicwheel:post/dof_bokeh",
+            "inputs": [
+                { "sampler_name": "In", "target": "coc_color", "bilinear": true }
+            ],
+            "output": "bokeh",
+            "uniforms": {
+                "DofConfig": [
+                    { "name": "NearPlane", "type": "float", "value": 0.05 },
+                    { "name": "FarPlane", "type": "float", "value": 192.0 },
+                    { "name": "FocusDist", "type": "float", "value": 1.55 },
+                    { "name": "FocalRange", "type": "float", "value": 0.95 },
+                    { "name": "MaxBokehPx", "type": "float", "value": 18.0 },
+                    { "name": "DimStrength", "type": "float", "value": 0.60 },
+                    { "name": "BlendAmount", "type": "float", "value": 1.00 },
+                    { "name": "Padding", "type": "float", "value": 0.0 }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "cinematicwheel:post/dof_tent",
+            "inputs": [
+                { "sampler_name": "In", "target": "bokeh", "bilinear": true }
+            ],
+            "output": "bokeh_smooth"
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "cinematicwheel:post/dof_composite",
+            "inputs": [
+                { "sampler_name": "In", "target": "minecraft:main" },
+                { "sampler_name": "MainDepth", "target": "minecraft:main", "use_depth_buffer": true },
+                { "sampler_name": "Bokeh", "target": "bokeh_smooth", "bilinear": true }
+            ],
+            "output": "final_out",
+            "uniforms": {
+                "DofConfig": [
+                    { "name": "NearPlane", "type": "float", "value": 0.05 },
+                    { "name": "FarPlane", "type": "float", "value": 192.0 },
+                    { "name": "FocusDist", "type": "float", "value": 1.55 },
+                    { "name": "FocalRange", "type": "float", "value": 0.95 },
+                    { "name": "MaxBokehPx", "type": "float", "value": 18.0 },
+                    { "name": "DimStrength", "type": "float", "value": 0.75 },
+                    { "name": "BlendAmount", "type": "float", "value": 1.00 },
+                    { "name": "Padding", "type": "float", "value": 0.0 }
+                ],
+                "RadialDimData": [
+                    { "name": "PlayerView", "type": "vec4", "value": [ 0.0, 0.0, -1.5, 0.0 ] },
+                    { "name": "ProjInfo", "type": "vec4", "value": [ 1.0, 1.0, 0.0, 0.0 ] }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                { "sampler_name": "In", "target": "final_out" }
+            ],
+            "uniforms": {
+                "BlitConfig": [
+                    { "name": "ColorModulate", "type": "vec4", "value": [ 1.0, 1.0, 1.0, 1.0 ] }
+                ]
+            },
+            "output": "minecraft:main"
+        }
+    ]
+}
