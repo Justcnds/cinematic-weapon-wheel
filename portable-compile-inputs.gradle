@@ -1,5 +1,7 @@
 import groovy.json.JsonSlurper
 import java.security.MessageDigest
+import java.nio.charset.StandardCharsets
+import java.util.zip.ZipFile
 
 // Dependencies stay on the developer's computer, outside version control.
 // Providers are evaluated when a compile classpath is resolved, not merely when
@@ -12,6 +14,36 @@ def cwSha256 = { File f ->
         for (int n = input.read(buf); n > 0; n = input.read(buf)) md.update(buf, 0, n)
     }
     md.digest().encodeHex().toString()
+}
+// A second raw hash is accepted only for a specifically verified official
+// patched-client regeneration. Check its complete uncompressed ZIP content too.
+def cwCanonicalZipContent = { File f, int count ->
+    def overall = MessageDigest.getInstance('SHA-256')
+    new ZipFile(f).withCloseable { zip ->
+        def entries = Collections.list(zip.entries()).sort { a, b -> a.name.compareTo(b.name) }
+        if (entries.size() != count || entries.collect { it.name }.toSet().size() != count)
+            throw new GradleException("Verified official regenerated ZIP inventory mismatch")
+        entries.each { entry ->
+            def md = MessageDigest.getInstance('SHA-256')
+            long total = 0L
+            zip.getInputStream(entry).withCloseable { input ->
+                byte[] buf = new byte[131072]
+                for (int n = input.read(buf); n > 0; n = input.read(buf)) {
+                    md.update(buf, 0, n)
+                    total += n
+                }
+            }
+            if (total != entry.size)
+                throw new GradleException("Verified official regenerated ZIP entry size mismatch")
+            overall.update(entry.name.getBytes(StandardCharsets.UTF_8))
+            overall.update((byte)0)
+            overall.update(Long.toString(total).getBytes(StandardCharsets.US_ASCII))
+            overall.update((byte)0)
+            overall.update(md.digest().encodeHex().toString().getBytes(StandardCharsets.US_ASCII))
+            overall.update((byte)10)
+        }
+    }
+    overall.digest().encodeHex().toString()
 }
 def cwIrisInputs = [
     17: ['iris-1.7.2+mc1.20.4.jar', '5b12311dabb23392153e1c0871b694db40d0cae0be2fd20af21fbca90eb9408c'],
@@ -55,8 +87,19 @@ project.ext.cwExactCompileInputs = {
             def f = new File(dir, row.file)
             if (!f.isFile() || f.length() != row.bytes)
                 throw new GradleException("QA_PATCH_INPUT_SIZE " + f.name + "; see BUILDING.md")
-            if (cwSha256(f) != row.sha256)
-                throw new GradleException("QA_PATCH_INPUT_SHA " + f.name)
+            def rawSha = cwSha256(f)
+            if (rawSha != row.sha256) {
+                def regen = row.verified_official_regeneration
+                if (loader != "neoforge" ||
+                        row.source != "NeoForge official installer output/libraries" ||
+                        row.file != "minecraft-client-patched-" + patchLock.neoforge_version + ".jar" ||
+                        !regen || !(regen.sha256 ==~ /[0-9a-f]{64}/) ||
+                        !(regen.canonical_entry_sha256 ==~ /[0-9a-f]{64}/) ||
+                        rawSha != regen.sha256 ||
+                        cwCanonicalZipContent(f, (int)regen.zip_entry_count) != regen.canonical_entry_sha256)
+                    throw new GradleException("QA_PATCH_INPUT_SHA " + f.name)
+                println("QA_PATCH_OFFICIAL_REGENERATION_SHA_AND_CONTENT_OK " + f.name)
+            }
             f
         }
     }

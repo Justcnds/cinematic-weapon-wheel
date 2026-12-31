@@ -36,7 +36,7 @@ Use one target at a time on a memory-limited host, with Gradle configuration-on-
 ./gradlew --configure-on-demand --no-parallel --max-workers=1 -I gradle/production-dependency-pins.gradle :1.20.1-forge:build
 ```
 
-Windows: use `gradlew.bat` with the same arguments. The init script contains only the eight tested target-scoped resolutions for dynamic Log4j requests in NeoForm's build graph. It does not bundle Log4j or change the actual mod classes. The checked task `verifyReleaseArtifact` tests Java class versions, dependency metadata, actual mixin annotations and compatibility target manifest. Artifact staging goes into `build/release/`.
+Windows: use `gradlew.bat` with the same arguments. The init script contains only the eight tested target-scoped resolutions for dynamic Log4j requests in NeoForm's build graph. It does not bundle Log4j or change the actual mod classes. The checked task `verifyReleaseArtifact` tests Java class versions, dependency metadata, actual mixin annotations and compatibility target manifest. Artifact staging goes into `build/release/`. For a single isolated target, `:target:stageProductionCandidate` runs that target's actual compilation/package/artifact verification without selecting unrelated targets through the ordered `build` graph.
 
 Stonecutter logical targets `26.1-fabric`/`26.1-neoforge` actually produce Minecraft 26.1.2; logical `26.4-*` actually produces 26.4.1. Do not relabel their artifacts as 26.1 or 26.4.
 
@@ -54,7 +54,7 @@ python tools/prepare_exact_inputs.py 26.1-exact-fabric --search /local/official-
 ./gradlew --configure-on-demand --no-parallel --max-workers=1 :26.1-exact-fabric:build
 ```
 
-A missing/mismatched input fails closed. In particular, an installed/generated NeoForge patched-client JAR may contain different byte metadata; if official generation does not reproduce the verified hash, this build must stop until the manifest can be independently regenerated and retested. Do not bypass validation. The lock bootstrap from a clean official install is documented but has not yet been rerun in this public-source candidate.
+A missing/mismatched input fails closed. The 1.0.1 [official NeoForge regeneration receipt](docs/exact-neoforge-regeneration-1.0.1.md) records three additional, specifically verified raw SHA-256 values for the same official patched-client payloads. The original raw SHA-256 values remain pinned. For those three additional bytes only, both their exact raw SHA-256 and the canonical digest of every uncompressed ZIP entry must match; all other locks remain byte-for-byte pinned. Any other generated output still fails until independently verified and explicitly added. Do not bypass validation.
 
 ## 4. NeoForge 1.20.2 legacy compiler
 

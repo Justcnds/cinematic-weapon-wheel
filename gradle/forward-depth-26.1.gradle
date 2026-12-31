@@ -1,0 +1,19 @@
+// Resource-only compatibility fence: official 26.1.x uses conventional depth.
+// 26.2 and later use reversed near/far. Preserve all post-chain layouts and bindings.
+def cwForwardDepthMc = project.property("minecraft_version").toString()
+if (cwForwardDepthMc in ["26.1", "26.1.1", "26.1.2"]) {
+    def cwDepthResources = [
+            "assets/cinematicwheel/shaders/post/dof_coc.fsh",
+            "assets/cinematicwheel/shaders/post/dof_composite.fsh",
+            "assets/cinematicwheel/shaders/post/motion_blur.fsh",
+            "assets/cinematicwheel/shaders/post/weapon_glow.fsh",
+            "assets/cinematicwheel/shaders/post/weapon_glow_composite.fsh",
+            "assets/cinematicwheel/shaders/post/weapon_glow_mask.fsh"
+    ]
+    sourceSets.main.resources.exclude(cwDepthResources)
+    tasks.named("processResources").configure {
+        from(rootProject.file("src/main/resources-26.1-forward-depth")) {
+            include(cwDepthResources)
+        }
+    }
+}

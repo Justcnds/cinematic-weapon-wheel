@@ -1,0 +1,12 @@
+Cinematic Weapon Wheel - license and third-party notice
+
+Original project code and documentation: MIT License, Copyright (c) 2026 Justcnds. The full MIT license is included in META-INF/LICENSE.CinematicWeaponWheel.txt. The grant is limited to materials for which the maintainer has the right to grant it.
+
+The upstream Fabric example-mod starter template has its existing CC0 1.0 Universal dedication. Full upstream legal code is retained verbatim in META-INF/LICENSE.FabricTemplate.CC0-1.0.txt. Upstream project: https://github.com/FabricMC/fabric-example-mod.
+
+The Gradle Wrapper is build infrastructure under Apache License 2.0 (Gradle, Inc. and contributors). The source distribution retains its actual license separately. No Gradle runtime or wrapper binaries are shipped in this mod JAR. Game, mod loaders and external dependencies are installed separately; their licenses continue to apply. No Minecraft game binaries, vanilla texture files, original audio, external loader or mod JARs, or patched loader binaries are included.
+
+The gradient V6 cover and matching embedded icon (assets/cinematicwheel/icon.png) are distributed separately from the code's MIT grant; this grant does not extend to any third-party rights associated with that artwork or recognizable game motifs. All underlying third-party rights remain with their respective holders. No third-party rights clearance is represented.
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+Minecraft is a trademark of Mojang Synergies AB. See the Minecraft EULA and Usage Guidelines: https://www.minecraft.net/en-us/eula and https://www.minecraft.net/en-us/usage-guidelines.

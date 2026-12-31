@@ -31,6 +31,37 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LevelRenderer.class)
 public class LevelRenderSubmitMixin {
+    // The world projection CPU matrix is still an input after 1.21.8 moved
+    // RenderSystem projection storage into a GPU buffer. Always use actual rendered FOV.
+    //? if >= 1.21.3 && < 26.1 {
+    /*@Inject(method = "renderLevel", at = @At("HEAD"), require = 1)
+    private void cw$captureActualWorldMatrices(
+            com.mojang.blaze3d.resource.GraphicsResourceAllocator allocator,
+            net.minecraft.client.DeltaTracker deltaTracker,
+            boolean renderBlockOutline,
+            net.minecraft.client.Camera camera,
+            //? if < 1.21.8 {
+            net.minecraft.client.renderer.GameRenderer gameRenderer,
+            //? if < 1.21.4 {
+            net.minecraft.client.renderer.LightTexture lightTexture,
+            //?}
+            //?}
+            org.joml.Matrix4f viewMatrix,
+            org.joml.Matrix4f projectionMatrix,
+            //? if >= 1.21.10 {
+            org.joml.Matrix4f cullingProjection,
+            //?}
+            //? if >= 1.21.8 {
+            com.mojang.blaze3d.buffers.GpuBufferSlice fogBuffer,
+            org.joml.Vector4f fogColor,
+            boolean renderSky,
+            //?}
+            CallbackInfo ci
+    ) {
+        FloatingWeaponWorldRenderer.captureWorldMatrices(viewMatrix, projectionMatrix);
+    }
+    *///?}
+
     //? if >= 1.21.10 {
     @Inject(method = "submitEntities", at = @At("TAIL"))
     private void cw$collectWeaponWheelSubmits(
@@ -39,7 +70,15 @@ public class LevelRenderSubmitMixin {
             SubmitNodeCollector submitNodeCollector,
             CallbackInfo ci
     ) {
+        //? if >= 26.1 {
         FloatingWeaponWorldRenderer.collectSubmits(poseStack, submitNodeCollector, levelRenderState);
+        //?} else {
+        /*try {
+            FloatingWeaponWorldRenderer.collectSubmits(poseStack, submitNodeCollector, levelRenderState);
+        } finally {
+            FloatingWeaponWorldRenderer.clearWorldMatrices();
+        }
+        *///?}
     }
     //?} elif >= 1.21.3 {
     /*@Inject(method = "renderEntities", at = @At("TAIL"))
@@ -51,7 +90,11 @@ public class LevelRenderSubmitMixin {
             List<Entity> entities,
             CallbackInfo ci
     ) {
-        FloatingWeaponWorldRenderer.collectSubmits(poseStack, bufferSource, camera);
+        try {
+            FloatingWeaponWorldRenderer.collectSubmits(poseStack, bufferSource, camera);
+        } finally {
+            FloatingWeaponWorldRenderer.clearWorldMatrices();
+        }
     }
     *///?} else {
     /*@Shadow @Final private RenderBuffers renderBuffers;
@@ -75,7 +118,14 @@ public class LevelRenderSubmitMixin {
             Matrix4f projectionMatrix,
             CallbackInfo ci
     ) {
-        FloatingWeaponWorldRenderer.collectSubmits(new PoseStack(), this.renderBuffers.bufferSource(), camera);
+        // 1.20.6+ LevelRenderer applies the world view in global modelview.
+        // Identity local pose avoids applying the camera rotation twice.
+        FloatingWeaponWorldRenderer.captureWorldMatrices(frustumMatrix, projectionMatrix);
+        try {
+            FloatingWeaponWorldRenderer.collectSubmits(new PoseStack(), this.renderBuffers.bufferSource(), camera);
+        } finally {
+            FloatingWeaponWorldRenderer.clearWorldMatrices();
+        }
     }
     //?} elif >= 1.20.6 {
     private void cw$collectWeaponWheelSubmits(
@@ -89,7 +139,14 @@ public class LevelRenderSubmitMixin {
             Matrix4f projectionMatrix,
             CallbackInfo ci
     ) {
-        FloatingWeaponWorldRenderer.collectSubmits(new PoseStack(), this.renderBuffers.bufferSource(), camera);
+        // 1.20.6+ LevelRenderer applies the world view in global modelview.
+        // Identity local pose avoids applying the camera rotation twice.
+        FloatingWeaponWorldRenderer.captureWorldMatrices(frustumMatrix, projectionMatrix);
+        try {
+            FloatingWeaponWorldRenderer.collectSubmits(new PoseStack(), this.renderBuffers.bufferSource(), camera);
+        } finally {
+            FloatingWeaponWorldRenderer.clearWorldMatrices();
+        }
     }
     //?} else {
     private void cw$collectWeaponWheelSubmits(
@@ -103,7 +160,15 @@ public class LevelRenderSubmitMixin {
             Matrix4f projectionMatrix,
             CallbackInfo ci
     ) {
-        FloatingWeaponWorldRenderer.collectSubmits(new PoseStack(), this.renderBuffers.bufferSource(), camera);
+        // Through 1.20.4 the incoming pose contains the world view.
+        FloatingWeaponWorldRenderer.captureWorldMatrices(poseStack.last().pose(), projectionMatrix);
+        poseStack.pushPose();
+        try {
+            FloatingWeaponWorldRenderer.collectSubmits(poseStack, this.renderBuffers.bufferSource(), camera);
+        } finally {
+            poseStack.popPose();
+            FloatingWeaponWorldRenderer.clearWorldMatrices();
+        }
     }
     //?}
     *///?}

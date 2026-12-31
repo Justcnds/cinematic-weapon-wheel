@@ -3,3 +3,12 @@ gradlew text eol=lf
 gradlew.bat text eol=crlf
 *.jar binary
 *.png binary
+
+# Preserve the previously distributed legal bytes on every checkout OS.
+src/main/resources/META-INF/LICENSE.CinematicWeaponWheel.txt -text
+src/main/resources/META-INF/LICENSE.FabricTemplate.CC0-1.0.txt -text
+src/main/resources/META-INF/NOTICE.CinematicWeaponWheel.txt -text
+licenses/CC0-1.0-Fabric-example-template.txt -text
+
+# Canonical bytes for the 26.1.x forward-depth overlay on every build host.
+src/main/resources-26.1-forward-depth/assets/cinematicwheel/shaders/post/*.fsh text eol=lf

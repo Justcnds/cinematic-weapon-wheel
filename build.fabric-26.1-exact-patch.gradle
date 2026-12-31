@@ -76,3 +76,5 @@ apply from: rootProject.file("qa-verify-artifact.gradle")
 project.ext.qaRegisterArtifactCheck.call("jar", "fabric", targetMc, javaVer, metadataValues)
 tasks.named('stageProductionCandidate') { dependsOn tasks.named('verifyReleaseArtifact') }
 tasks.named('build') { finalizedBy tasks.named('stageProductionCandidate') }
+
+apply from: rootProject.file("gradle/forward-depth-26.1.gradle")

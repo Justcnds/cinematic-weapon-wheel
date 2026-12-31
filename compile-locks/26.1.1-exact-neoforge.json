@@ -9,7 +9,16 @@
       "bytes": 36399854,
       "sha256": "e8d824c060c6b1791006a365e6f9674eca1ca88c848fc7414a06e52c212034fd",
       "source": "NeoForge official installer output/libraries",
-      "maven_path": "net/neoforged/minecraft-client-patched/26.1.1.15-beta/minecraft-client-patched-26.1.1.15-beta.jar"
+      "maven_path": "net/neoforged/minecraft-client-patched/26.1.1.15-beta/minecraft-client-patched-26.1.1.15-beta.jar",
+      "verified_official_regeneration": {
+        "sha256": "e92fa2569082081012a0cd2348c6b5d3a4ada6bdb555a76fb0b61057da1e55f7",
+        "canonical_entry_sha256": "9ad61a8e9e39399701044577fd2beb7118f2b2f306e78a95a64924cf3307ed56",
+        "zip_entry_count": 30608,
+        "official_installer_sha1": "2c1372a6ec59f93937796ac54ac97000d91e272c",
+        "official_installer_sha256": "210855229fb30c2378e3734902c1d07ff62ed97ff55baac21e57f42594b7c063",
+        "official_vanilla_client_sha1": "377031a9e733ba8ab4d355959a8f6fb8eb707556",
+        "official_vanilla_client_sha256": "8c109be6177f40d10d0afd820b06542f9609597874242b96e16c5b0dc9e1fef3"
+      }
     },
     {
       "file": "neoforge-26.1.1.15-beta-universal.jar",

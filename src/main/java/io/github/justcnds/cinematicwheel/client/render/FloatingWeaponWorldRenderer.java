@@ -107,6 +107,22 @@ public final class FloatingWeaponWorldRenderer {
         return Collections.unmodifiableList(PROJECTED_MOTIONS);
     }
 
+    //? if < 26.1 {
+    /*private static Matrix4f actualWorldView;
+    private static Matrix4f actualWorldProjection;
+
+    public static void captureWorldMatrices(Matrix4f view, Matrix4f projection) {
+        // These are the render function's live matrices; consume in the same pass.
+        actualWorldView = view;
+        actualWorldProjection = projection;
+    }
+
+    public static void clearWorldMatrices() {
+        actualWorldView = null;
+        actualWorldProjection = null;
+    }
+    *///?}
+
     public static void clearProjectedGlows() {
         PROJECTED_GLOWS.clear();
         PROJECTED_MOTIONS.clear();
@@ -210,12 +226,10 @@ public final class FloatingWeaponWorldRenderer {
         //? if >= 26.1 {
         Matrix4f viewRotMat = levelState.cameraRenderState.viewRotationMatrix;
         Matrix4f projMat = levelState.cameraRenderState.projectionMatrix;
-        //?} elif >= 1.21.10 {
-        /*Matrix4f viewRotMat = new Matrix4f().rotation(new org.joml.Quaternionf(levelState.cameraRenderState.orientation).conjugate());
-        Matrix4f projMat = mc.gameRenderer.getProjectionMatrix((float) mc.options.fov().get());
-        *///?} else {
-        /*Matrix4f viewRotMat = new Matrix4f().rotation(new org.joml.Quaternionf(mainCam.rotation()).conjugate());
-        Matrix4f projMat = mc.gameRenderer.getProjectionMatrix((float) mc.options.fov().get());
+        //?} else {
+        /*Matrix4f viewRotMat = actualWorldView;
+        Matrix4f projMat = actualWorldProjection;
+        if (viewRotMat == null || projMat == null) return;
         *///?}
         float flarePulse = 0.88f + 0.12f * (float) Math.sin(timeSec * 4.2);
 

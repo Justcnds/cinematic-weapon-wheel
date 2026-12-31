@@ -19,7 +19,34 @@ def digest(p):
     return h.hexdigest()
 
 def matches(p, row):
-    return p.is_file() and p.stat().st_size == row["bytes"] and digest(p) == row["sha256"]
+    if not p.is_file() or p.stat().st_size != row["bytes"]:
+        return False
+    raw = digest(p)
+    if raw == row["sha256"]:
+        return True
+    regen = row.get("verified_official_regeneration")
+    if (not regen or row.get("source") != "NeoForge official installer output/libraries"
+            or not row["file"].startswith("minecraft-client-patched-")
+            or raw != regen.get("sha256")):
+        return False
+    overall = hashlib.sha256()
+    with zipfile.ZipFile(p) as z:
+        infos = sorted(z.infolist(), key=lambda i: i.filename)
+        count = regen["zip_entry_count"]
+        if len(infos) != count or len({i.filename for i in infos}) != count:
+            return False
+        for i in infos:
+            h = hashlib.sha256()
+            total = 0
+            with z.open(i) as f:
+                for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                    h.update(chunk)
+                    total += len(chunk)
+            if total != i.file_size:
+                return False
+            overall.update(i.filename.encode("utf-8") + b"\0" + str(total).encode("ascii")
+                           + b"\0" + h.hexdigest().encode("ascii") + b"\n")
+    return overall.hexdigest() == regen["canonical_entry_sha256"]
 
 def prepare(manifest, search, archive, destination, apply=False):
     rows = manifest["inputs"]

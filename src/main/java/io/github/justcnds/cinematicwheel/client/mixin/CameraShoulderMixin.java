@@ -140,7 +140,12 @@ public abstract class CameraShoulderMixin implements WheelCameraBridge {
             float blendedPitch = Mth.lerp(p, this.xRot, cfg.targetPitch) + WheelState.getCameraPitchOffset() * p + swayPitch;
             this.setRotation(blendedYaw, WheelState.clampCompat(blendedPitch, -85.0f, 85.0f));
             float clampedBack = (float) this.getMaxZoom(cfg.cameraDistance * p);
+            // Camera.move's lateral sign changes at Minecraft 1.21.
+            //? if >= 1.21 {
             this.move(-clampedBack, cfg.cameraUpOffset * p + swayY, cfg.cameraShoulderOffset * p + swayX);
+            //?} else {
+            /*this.move(-clampedBack, cfg.cameraUpOffset * p + swayY, -(cfg.cameraShoulderOffset * p + swayX));
+            *///?}
         WheelCameraBridge.State.record(this.position, this.yRot, this.xRot);
             return;
         }
@@ -180,7 +185,12 @@ public abstract class CameraShoulderMixin implements WheelCameraBridge {
         this.setPosition(eyePos);
         this.setRotation(blendedYaw, WheelState.clampCompat(blendedPitch, -85.0f, 85.0f));
         float blendedDist = Mth.lerp(p, vanillaDist, cfg.cameraDistance);
+        // Camera.move's lateral sign changes at Minecraft 1.21.
+        //? if >= 1.21 {
         this.move(-blendedDist, cfg.cameraUpOffset * p + swayY, cfg.cameraShoulderOffset * p + swayX);
+        //?} else {
+        /*this.move(-blendedDist, cfg.cameraUpOffset * p + swayY, -(cfg.cameraShoulderOffset * p + swayX));
+        *///?}
         WheelCameraBridge.State.record(this.position, this.yRot, this.xRot);
     }
 
